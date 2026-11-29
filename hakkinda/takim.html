@@ -25,7 +25,7 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#efe9d3">
-  <meta name="description" content="Philposium öğrenci ekibi: program, bildiri süreci ve etkinlik iletişimi için ekip bilgileri ve iletişim bağlantısı.">
+  <meta name="description" content="Philposium ekibini tanıyın. Programı, bildiri sürecini, etkinlik iletişimini ve web sitesini hazırlayanların katkılarını keşfedin.">
   <title>Takım | Philposium</title>
   <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/icon-180.png">
@@ -33,7 +33,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Philposium">
   <meta property="og:title" content="Takım | Philposium">
-  <meta property="og:description" content="Philposium öğrenci ekibi: program, bildiri süreci ve etkinlik iletişimi için ekip bilgileri ve iletişim bağlantısı.">
+  <meta property="og:description" content="Philposium ekibini tanıyın. Programı, bildiri sürecini, etkinlik iletişimini ve web sitesini hazırlayanların katkılarını keşfedin.">
   <meta property="og:url" content="https://philposium.com/hakkinda/takim">
   <meta property="og:image" content="https://philposium.com/assets/brand/share-cover.jpg">
   <meta property="og:image:width" content="1200">
@@ -50,13 +50,15 @@
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_GB">
   <meta name="twitter:title" content="Takım | Philposium">
-  <meta name="twitter:description" content="Philposium öğrenci ekibi: program, bildiri süreci ve etkinlik iletişimi için ekip bilgileri ve iletişim bağlantısı.">
+  <meta name="twitter:description" content="Philposium ekibini tanıyın. Programı, bildiri sürecini, etkinlik iletişimini ve web sitesini hazırlayanların katkılarını keşfedin.">
   <meta name="twitter:image:alt" content="Philposium logosu ve ana sayfa görseli">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://philposium.com/#website","url":"https://philposium.com/","name":"Philposium","inLanguage":["tr","en"]},{"@type":"WebPage","@id":"https://philposium.com/hakkinda/takim#webpage","url":"https://philposium.com/hakkinda/takim","name":"Takım | Philposium","description":"Philposium öğrenci ekibi: program, bildiri süreci ve etkinlik iletişimi için ekip bilgileri ve iletişim bağlantısı.","inLanguage":"tr","isPartOf":{"@id":"https://philposium.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://philposium.com/assets/brand/share-cover.jpg","width":1200,"height":630}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://philposium.com/#website","url":"https://philposium.com/","name":"Philposium","inLanguage":["tr","en"]},{"@type":"WebPage","@id":"https://philposium.com/hakkinda/takim#webpage","url":"https://philposium.com/hakkinda/takim","name":"Takım | Philposium","description":"Philposium ekibini tanıyın. Programı, bildiri sürecini, etkinlik iletişimini ve web sitesini hazırlayanların katkılarını keşfedin.","inLanguage":"tr","isPartOf":{"@id":"https://philposium.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://philposium.com/assets/brand/share-cover.jpg","width":1200,"height":630}}]}</script>
   <link rel="stylesheet" href="../site.css">
   
+  <link rel="stylesheet" href="../team.css">
   <script src="../site.js" defer></script>
   <script src="../pointer-fluid.js" defer></script>
+  <script src="../team.js" defer></script>
 </head>
 <body id="top" class="inner-page">
   <canvas class="pointer-fluid" aria-hidden="true"></canvas>
@@ -70,8 +72,573 @@
     <div class="dock__drop" aria-hidden="true"></div>
     <a href="../index.html" aria-label="Ana sayfa"><svg aria-hidden="true"><use href="#i-home"/></svg><span>Ana sayfa</span></a><a href="../hakkinda.html" aria-label="Bizi Tanıyın" aria-current="location"><svg aria-hidden="true"><use href="#i-about"/></svg><span>Bizi Tanıyın</span></a><a href="../galeri.html" aria-label="Philposium Galerisi"><svg aria-hidden="true"><use href="#i-gallery"/></svg><span>Galeri</span></a><a href="../blog.html" aria-label="Seçmeler"><svg aria-hidden="true"><use href="#i-blog"/></svg><span>Seçmeler</span></a><a href="../iletisim.html" aria-label="İletişim"><svg aria-hidden="true"><use href="#i-contact"/></svg><span>İletişim</span></a>
   </nav>
-  <main id="ana" tabindex="-1"><div class="page layout"><nav class="breadcrumb" aria-label="Sayfa yolu"><a href="../hakkinda.html">Bizi Tanıyın</a> / Takım</nav><header class="page-heading"><h1>Takım</h1><p>Philposium, Marmara Üniversitesi Felsefe öğrencilerinin yürüttüğü bir lisans felsefe sempozyumu.</p></header>
-      <div class="prose"><p>Öğrenci ekibi, sempozyumun programını, bildiri sürecini ve etkinlik iletişimini yürütür.</p><a class="round-link" href="../iletisim.html"><span class="round-link__arrow"><svg aria-hidden="true"><use href="#i-right"/></svg></span><span>Ekibe ulaşın</span></a></div></div></main>
+  <main id="ana" tabindex="-1"><div class="team-page">
+    <svg class="symbols" aria-hidden="true" focusable="false">
+      <filter id="team-ink" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="2" seed="11" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="r"/>
+        <feGaussianBlur in="r" stdDeviation="0.62" result="s"/>
+        <feColorMatrix in="s" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 13 -5.4"/>
+      </filter>
+      <filter id="team-stamp-ink" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.62" result="m"/>
+        <feComposite in="SourceGraphic" in2="m" operator="in" result="s"/>
+        <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="1" seed="9" result="w"/>
+        <feDisplacementMap in="s" in2="w" scale="2.2"/>
+      </filter>
+      <symbol id="m-sel" viewBox="0 0 32 32"><path d="M16 4 C16.8 11.6 20.4 15.2 28 16 C20.4 16.8 16.8 20.4 16 28 C15.2 20.4 11.6 16.8 4 16 C11.6 15.2 15.2 11.6 16 4 Z"/></symbol>
+      <symbol id="m-awd" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M11 16.3 L14.6 19.8 L21.2 12.8"/></symbol>
+      <symbol id="m-rs" viewBox="0 0 32 32"><circle cx="12" cy="16" r="8"/><circle cx="20" cy="16" r="8"/></symbol>
+      <symbol id="m-typ" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M9.5 20.5 L13 11.5 L16.5 20.5 M10.9 17.2 H15.1"/><circle cx="20.6" cy="18.3" r="2.2"/><path d="M22.8 15.4 V20.5"/></symbol>
+      <symbol id="m-brd" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 9.5 L22.5 16 L16 22.5 L9.5 16 Z"/><circle cx="16" cy="16" r="1.4" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="m-gen" viewBox="0 0 32 32"><path d="M11 4 H21 L28 11 V21 L21 28 H11 L4 21 V11 Z"/><path d="M10.5 20.5 L13.5 11.5 L16.5 20.5 M11.6 17.4 H15.4 M21 11.5 V20.5 M19.3 11.5 H22.7 M19.3 20.5 H22.7"/></symbol>
+      <symbol id="m-3d" viewBox="0 0 32 32"><path d="M16 4 L26.4 10 V22 L16 28 L5.6 22 V10 Z M5.6 10 L16 16 L26.4 10 M16 16 V28"/></symbol>
+      <symbol id="m-ill" viewBox="0 0 32 32"><path d="M16 4.2 C23.6 3.8 28.3 9.2 27.8 16.4 C27.3 23.8 22.2 28.2 15.6 27.8 C8.9 27.4 4.2 22.8 4.4 15.8 C4.6 9.2 9.2 4.6 16 4.2 Z"/><circle cx="12.2" cy="13.6" r="1.4" fill="currentColor" stroke="none"/><circle cx="19.8" cy="13.6" r="1.4" fill="currentColor" stroke="none"/><path d="M11.2 18.8 Q16 22.6 20.8 18.8"/></symbol>
+    </svg>
+    <h1 class="team-page__title">Takım</h1>
+    <a class="skip" href="#katki-listesi">Katkı listesine geç</a>
+    <div class="team-hero layout">
+      <div class="team-passes"><figure class="op pass" id="ekip-karti-0001" aria-labelledby="pass-name-0001" tabindex="-1" data-team-pass>
+      <span class="pass-strap" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="48.6" y1="100" x2="34" y2="0"/><line x1="51.4" y1="100" x2="66" y2="0"/></svg></span>
+      <div class="pass-card">
+        <span class="pass-slot" aria-hidden="true"></span>
+        <div class="pass-top mk"><span>PHILPOSIUM ’27 · EKİP KARTI</span><span>№ 0001</span></div>
+        <div class="op-v" data-label="ONAYLI">
+          <img class="op-photo" src="../assets/gallery/met-251787.webp" alt="Filozof Khrysippos’un Mermer Portresi" draggable="false">
+          <canvas class="op-ht" aria-hidden="true"></canvas>
+          <button class="pass-photo-control" type="button" aria-label="Portre mürekkebini aç veya geri getir" aria-pressed="false" hidden></button>
+        </div>
+        <div class="pass-f mk">
+          <h2 class="pass-n"><span class="pn-n" id="pass-name-0001">Düzenleme ekibi</span><span class="pn-r">Öğrenci ekibi</span></h2>
+          <b>Kurum</b><span>Marmara Üniversitesi</span><b>Bölüm</b><span>Felsefe</span><b>Görev</b><span>Program, bildiriler ve etkinlik iletişimi</span>
+        </div>
+        <div class="pass-bottom">
+          <div class="pass-hint mk" aria-hidden="true" hidden>
+            <span class="ph-a">◍ Portrede gezdirin · Termokromik mürekkep</span>
+            <span class="ph-b">✳ Basılı tutun · Etiket basın</span>
+            <span class="ph-touch">◍ Portreyi sürükleyin veya dokunup mühürleyin</span>
+          </div>
+          <div class="pass-bc"><svg class="bc" data-bc="PH-0001" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        </div>
+        <div class="pass-stamp" aria-hidden="true"><svg viewBox="0 0 140 140"><defs><path id="pass-stamp-0001" d="M70 70 m-53 0 a53 53 0 1 1 106 0 a53 53 0 1 1 -106 0"/></defs><g><circle cx="70" cy="70" r="67" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="70" cy="70" r="44" fill="none" stroke="currentColor" stroke-width="1.6"/><text class="pass-ring"><textPath href="#pass-stamp-0001" textLength="328" lengthAdjust="spacingAndGlyphs">PHILPOSIUM ’27 · MARMARA · EKİP KARTI · </textPath></text><text x="70" y="68" text-anchor="middle" class="pass-seal-title">PHILPOSIUM</text><text x="70" y="85" text-anchor="middle" class="pass-seal-status">ONAYLI</text></g></svg></div>
+      </div>
+    </figure>
+<figure class="op pass" id="ekip-karti-0002" aria-labelledby="pass-name-0002" tabindex="-1" data-team-pass>
+      <span class="pass-strap" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="48.6" y1="100" x2="34" y2="0"/><line x1="51.4" y1="100" x2="66" y2="0"/></svg></span>
+      <div class="pass-card">
+        <span class="pass-slot" aria-hidden="true"></span>
+        <div class="pass-top mk"><span>PHILPOSIUM ’27 · EKİP KARTI</span><span>№ 0002</span></div>
+        <div class="op-v" data-label="ONAYLI">
+          <img class="op-photo" src="../assets/gallery/met-251787.webp" alt="Filozof Khrysippos’un Mermer Portresi" loading="lazy" draggable="false">
+          <canvas class="op-ht" aria-hidden="true"></canvas>
+          <button class="pass-photo-control" type="button" aria-label="Portre mürekkebini aç veya geri getir" aria-pressed="false" hidden></button>
+        </div>
+        <div class="pass-f mk">
+          <h2 class="pass-n"><span class="pn-n" id="pass-name-0002">Ömer Faruk Gülsarı</span><span class="pn-r">Web tasarımı ve geliştirme</span></h2>
+          <b>Proje</b><span>Philposium ’27</span><b>Alan</b><span>Felsefi mühendislik</span>
+        </div>
+        <div class="pass-bottom">
+          <div class="pass-hint mk" aria-hidden="true" hidden>
+            <span class="ph-a">◍ Portrede gezdirin · Termokromik mürekkep</span>
+            <span class="ph-b">✳ Basılı tutun · Etiket basın</span>
+            <span class="ph-touch">◍ Portreyi sürükleyin veya dokunup mühürleyin</span>
+          </div>
+          <div class="pass-bc"><svg class="bc" data-bc="PH-0002" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        </div>
+        <div class="pass-stamp" aria-hidden="true"><svg viewBox="0 0 140 140"><defs><path id="pass-stamp-0002" d="M70 70 m-53 0 a53 53 0 1 1 106 0 a53 53 0 1 1 -106 0"/></defs><g><circle cx="70" cy="70" r="67" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="70" cy="70" r="44" fill="none" stroke="currentColor" stroke-width="1.6"/><text class="pass-ring"><textPath href="#pass-stamp-0002" textLength="328" lengthAdjust="spacingAndGlyphs">PHILPOSIUM ’27 · MARMARA · EKİP KARTI · </textPath></text><text x="70" y="68" text-anchor="middle" class="pass-seal-title">PHILPOSIUM</text><text x="70" y="85" text-anchor="middle" class="pass-seal-status">ONAYLI</text></g></svg></div>
+      </div>
+    </figure>
+<figure class="op pass" id="ekip-karti-0003" aria-labelledby="pass-name-0003" tabindex="-1" data-team-pass>
+      <span class="pass-strap" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="48.6" y1="100" x2="34" y2="0"/><line x1="51.4" y1="100" x2="66" y2="0"/></svg></span>
+      <div class="pass-card">
+        <span class="pass-slot" aria-hidden="true"></span>
+        <div class="pass-top mk"><span>PHILPOSIUM ’27 · EKİP KARTI</span><span>№ 0003</span></div>
+        <div class="op-v" data-label="ONAYLI">
+          <img class="op-photo" src="../assets/gallery/met-251787.webp" alt="Filozof Khrysippos’un Mermer Portresi" loading="lazy" draggable="false">
+          <canvas class="op-ht" aria-hidden="true"></canvas>
+          <button class="pass-photo-control" type="button" aria-label="Portre mürekkebini aç veya geri getir" aria-pressed="false" hidden></button>
+        </div>
+        <div class="pass-f mk">
+          <h2 class="pass-n"><span class="pn-n" id="pass-name-0003">Örnek üye 01</span><span class="pn-r">Program Koordinatörü</span></h2>
+          <b>Katkı</b><span>Program</span>
+        </div>
+        <div class="pass-bottom">
+          <div class="pass-hint mk" aria-hidden="true" hidden>
+            <span class="ph-a">◍ Portrede gezdirin · Termokromik mürekkep</span>
+            <span class="ph-b">✳ Basılı tutun · Etiket basın</span>
+            <span class="ph-touch">◍ Portreyi sürükleyin veya dokunup mühürleyin</span>
+          </div>
+          <div class="pass-bc"><svg class="bc" data-bc="PH-0003" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        </div>
+        <div class="pass-stamp" aria-hidden="true"><svg viewBox="0 0 140 140"><defs><path id="pass-stamp-0003" d="M70 70 m-53 0 a53 53 0 1 1 106 0 a53 53 0 1 1 -106 0"/></defs><g><circle cx="70" cy="70" r="67" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="70" cy="70" r="44" fill="none" stroke="currentColor" stroke-width="1.6"/><text class="pass-ring"><textPath href="#pass-stamp-0003" textLength="328" lengthAdjust="spacingAndGlyphs">PHILPOSIUM ’27 · MARMARA · EKİP KARTI · </textPath></text><text x="70" y="68" text-anchor="middle" class="pass-seal-title">PHILPOSIUM</text><text x="70" y="85" text-anchor="middle" class="pass-seal-status">ONAYLI</text></g></svg></div>
+      </div>
+    </figure>
+<figure class="op pass" id="ekip-karti-0004" aria-labelledby="pass-name-0004" tabindex="-1" data-team-pass>
+      <span class="pass-strap" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="48.6" y1="100" x2="34" y2="0"/><line x1="51.4" y1="100" x2="66" y2="0"/></svg></span>
+      <div class="pass-card">
+        <span class="pass-slot" aria-hidden="true"></span>
+        <div class="pass-top mk"><span>PHILPOSIUM ’27 · EKİP KARTI</span><span>№ 0004</span></div>
+        <div class="op-v" data-label="ONAYLI">
+          <img class="op-photo" src="../assets/gallery/met-251787.webp" alt="Filozof Khrysippos’un Mermer Portresi" loading="lazy" draggable="false">
+          <canvas class="op-ht" aria-hidden="true"></canvas>
+          <button class="pass-photo-control" type="button" aria-label="Portre mürekkebini aç veya geri getir" aria-pressed="false" hidden></button>
+        </div>
+        <div class="pass-f mk">
+          <h2 class="pass-n"><span class="pn-n" id="pass-name-0004">Örnek üye 02</span><span class="pn-r">Oturum Moderatörü</span></h2>
+          <b>Katkı</b><span>Program</span>
+        </div>
+        <div class="pass-bottom">
+          <div class="pass-hint mk" aria-hidden="true" hidden>
+            <span class="ph-a">◍ Portrede gezdirin · Termokromik mürekkep</span>
+            <span class="ph-b">✳ Basılı tutun · Etiket basın</span>
+            <span class="ph-touch">◍ Portreyi sürükleyin veya dokunup mühürleyin</span>
+          </div>
+          <div class="pass-bc"><svg class="bc" data-bc="PH-0004" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        </div>
+        <div class="pass-stamp" aria-hidden="true"><svg viewBox="0 0 140 140"><defs><path id="pass-stamp-0004" d="M70 70 m-53 0 a53 53 0 1 1 106 0 a53 53 0 1 1 -106 0"/></defs><g><circle cx="70" cy="70" r="67" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="70" cy="70" r="44" fill="none" stroke="currentColor" stroke-width="1.6"/><text class="pass-ring"><textPath href="#pass-stamp-0004" textLength="328" lengthAdjust="spacingAndGlyphs">PHILPOSIUM ’27 · MARMARA · EKİP KARTI · </textPath></text><text x="70" y="68" text-anchor="middle" class="pass-seal-title">PHILPOSIUM</text><text x="70" y="85" text-anchor="middle" class="pass-seal-status">ONAYLI</text></g></svg></div>
+      </div>
+    </figure>
+<figure class="op pass" id="ekip-karti-0005" aria-labelledby="pass-name-0005" tabindex="-1" data-team-pass>
+      <span class="pass-strap" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="48.6" y1="100" x2="34" y2="0"/><line x1="51.4" y1="100" x2="66" y2="0"/></svg></span>
+      <div class="pass-card">
+        <span class="pass-slot" aria-hidden="true"></span>
+        <div class="pass-top mk"><span>PHILPOSIUM ’27 · EKİP KARTI</span><span>№ 0005</span></div>
+        <div class="op-v" data-label="ONAYLI">
+          <img class="op-photo" src="../assets/gallery/met-251787.webp" alt="Filozof Khrysippos’un Mermer Portresi" loading="lazy" draggable="false">
+          <canvas class="op-ht" aria-hidden="true"></canvas>
+          <button class="pass-photo-control" type="button" aria-label="Portre mürekkebini aç veya geri getir" aria-pressed="false" hidden></button>
+        </div>
+        <div class="pass-f mk">
+          <h2 class="pass-n"><span class="pn-n" id="pass-name-0005">Örnek üye 03</span><span class="pn-r">Konuşmacı Sorumlusu</span></h2>
+          <b>Katkı</b><span>Program</span>
+        </div>
+        <div class="pass-bottom">
+          <div class="pass-hint mk" aria-hidden="true" hidden>
+            <span class="ph-a">◍ Portrede gezdirin · Termokromik mürekkep</span>
+            <span class="ph-b">✳ Basılı tutun · Etiket basın</span>
+            <span class="ph-touch">◍ Portreyi sürükleyin veya dokunup mühürleyin</span>
+          </div>
+          <div class="pass-bc"><svg class="bc" data-bc="PH-0005" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        </div>
+        <div class="pass-stamp" aria-hidden="true"><svg viewBox="0 0 140 140"><defs><path id="pass-stamp-0005" d="M70 70 m-53 0 a53 53 0 1 1 106 0 a53 53 0 1 1 -106 0"/></defs><g><circle cx="70" cy="70" r="67" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="70" cy="70" r="44" fill="none" stroke="currentColor" stroke-width="1.6"/><text class="pass-ring"><textPath href="#pass-stamp-0005" textLength="328" lengthAdjust="spacingAndGlyphs">PHILPOSIUM ’27 · MARMARA · EKİP KARTI · </textPath></text><text x="70" y="68" text-anchor="middle" class="pass-seal-title">PHILPOSIUM</text><text x="70" y="85" text-anchor="middle" class="pass-seal-status">ONAYLI</text></g></svg></div>
+      </div>
+    </figure>
+<figure class="op pass" id="ekip-karti-0006" aria-labelledby="pass-name-0006" tabindex="-1" data-team-pass>
+      <span class="pass-strap" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="48.6" y1="100" x2="34" y2="0"/><line x1="51.4" y1="100" x2="66" y2="0"/></svg></span>
+      <div class="pass-card">
+        <span class="pass-slot" aria-hidden="true"></span>
+        <div class="pass-top mk"><span>PHILPOSIUM ’27 · EKİP KARTI</span><span>№ 0006</span></div>
+        <div class="op-v" data-label="ONAYLI">
+          <img class="op-photo" src="../assets/gallery/met-251787.webp" alt="Filozof Khrysippos’un Mermer Portresi" loading="lazy" draggable="false">
+          <canvas class="op-ht" aria-hidden="true"></canvas>
+          <button class="pass-photo-control" type="button" aria-label="Portre mürekkebini aç veya geri getir" aria-pressed="false" hidden></button>
+        </div>
+        <div class="pass-f mk">
+          <h2 class="pass-n"><span class="pn-n" id="pass-name-0006">Örnek üye 04</span><span class="pn-r">Etkinlik Akışı Sorumlusu</span></h2>
+          <b>Katkı</b><span>Program</span>
+        </div>
+        <div class="pass-bottom">
+          <div class="pass-hint mk" aria-hidden="true" hidden>
+            <span class="ph-a">◍ Portrede gezdirin · Termokromik mürekkep</span>
+            <span class="ph-b">✳ Basılı tutun · Etiket basın</span>
+            <span class="ph-touch">◍ Portreyi sürükleyin veya dokunup mühürleyin</span>
+          </div>
+          <div class="pass-bc"><svg class="bc" data-bc="PH-0006" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        </div>
+        <div class="pass-stamp" aria-hidden="true"><svg viewBox="0 0 140 140"><defs><path id="pass-stamp-0006" d="M70 70 m-53 0 a53 53 0 1 1 106 0 a53 53 0 1 1 -106 0"/></defs><g><circle cx="70" cy="70" r="67" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="70" cy="70" r="44" fill="none" stroke="currentColor" stroke-width="1.6"/><text class="pass-ring"><textPath href="#pass-stamp-0006" textLength="328" lengthAdjust="spacingAndGlyphs">PHILPOSIUM ’27 · MARMARA · EKİP KARTI · </textPath></text><text x="70" y="68" text-anchor="middle" class="pass-seal-title">PHILPOSIUM</text><text x="70" y="85" text-anchor="middle" class="pass-seal-status">ONAYLI</text></g></svg></div>
+      </div>
+    </figure>
+<figure class="op pass" id="ekip-karti-0007" aria-labelledby="pass-name-0007" tabindex="-1" data-team-pass>
+      <span class="pass-strap" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="48.6" y1="100" x2="34" y2="0"/><line x1="51.4" y1="100" x2="66" y2="0"/></svg></span>
+      <div class="pass-card">
+        <span class="pass-slot" aria-hidden="true"></span>
+        <div class="pass-top mk"><span>PHILPOSIUM ’27 · EKİP KARTI</span><span>№ 0007</span></div>
+        <div class="op-v" data-label="ONAYLI">
+          <img class="op-photo" src="../assets/gallery/met-251787.webp" alt="Filozof Khrysippos’un Mermer Portresi" loading="lazy" draggable="false">
+          <canvas class="op-ht" aria-hidden="true"></canvas>
+          <button class="pass-photo-control" type="button" aria-label="Portre mürekkebini aç veya geri getir" aria-pressed="false" hidden></button>
+        </div>
+        <div class="pass-f mk">
+          <h2 class="pass-n"><span class="pn-n" id="pass-name-0007">Örnek üye 05</span><span class="pn-r">Bildiri Koordinatörü</span></h2>
+          <b>Katkı</b><span>Bildiri süreci</span>
+        </div>
+        <div class="pass-bottom">
+          <div class="pass-hint mk" aria-hidden="true" hidden>
+            <span class="ph-a">◍ Portrede gezdirin · Termokromik mürekkep</span>
+            <span class="ph-b">✳ Basılı tutun · Etiket basın</span>
+            <span class="ph-touch">◍ Portreyi sürükleyin veya dokunup mühürleyin</span>
+          </div>
+          <div class="pass-bc"><svg class="bc" data-bc="PH-0007" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        </div>
+        <div class="pass-stamp" aria-hidden="true"><svg viewBox="0 0 140 140"><defs><path id="pass-stamp-0007" d="M70 70 m-53 0 a53 53 0 1 1 106 0 a53 53 0 1 1 -106 0"/></defs><g><circle cx="70" cy="70" r="67" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="70" cy="70" r="44" fill="none" stroke="currentColor" stroke-width="1.6"/><text class="pass-ring"><textPath href="#pass-stamp-0007" textLength="328" lengthAdjust="spacingAndGlyphs">PHILPOSIUM ’27 · MARMARA · EKİP KARTI · </textPath></text><text x="70" y="68" text-anchor="middle" class="pass-seal-title">PHILPOSIUM</text><text x="70" y="85" text-anchor="middle" class="pass-seal-status">ONAYLI</text></g></svg></div>
+      </div>
+    </figure>
+<figure class="op pass" id="ekip-karti-0008" aria-labelledby="pass-name-0008" tabindex="-1" data-team-pass>
+      <span class="pass-strap" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="48.6" y1="100" x2="34" y2="0"/><line x1="51.4" y1="100" x2="66" y2="0"/></svg></span>
+      <div class="pass-card">
+        <span class="pass-slot" aria-hidden="true"></span>
+        <div class="pass-top mk"><span>PHILPOSIUM ’27 · EKİP KARTI</span><span>№ 0008</span></div>
+        <div class="op-v" data-label="ONAYLI">
+          <img class="op-photo" src="../assets/gallery/met-251787.webp" alt="Filozof Khrysippos’un Mermer Portresi" loading="lazy" draggable="false">
+          <canvas class="op-ht" aria-hidden="true"></canvas>
+          <button class="pass-photo-control" type="button" aria-label="Portre mürekkebini aç veya geri getir" aria-pressed="false" hidden></button>
+        </div>
+        <div class="pass-f mk">
+          <h2 class="pass-n"><span class="pn-n" id="pass-name-0008">Örnek üye 06</span><span class="pn-r">Başvuru Takip Sorumlusu</span></h2>
+          <b>Katkı</b><span>Bildiri süreci</span>
+        </div>
+        <div class="pass-bottom">
+          <div class="pass-hint mk" aria-hidden="true" hidden>
+            <span class="ph-a">◍ Portrede gezdirin · Termokromik mürekkep</span>
+            <span class="ph-b">✳ Basılı tutun · Etiket basın</span>
+            <span class="ph-touch">◍ Portreyi sürükleyin veya dokunup mühürleyin</span>
+          </div>
+          <div class="pass-bc"><svg class="bc" data-bc="PH-0008" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        </div>
+        <div class="pass-stamp" aria-hidden="true"><svg viewBox="0 0 140 140"><defs><path id="pass-stamp-0008" d="M70 70 m-53 0 a53 53 0 1 1 106 0 a53 53 0 1 1 -106 0"/></defs><g><circle cx="70" cy="70" r="67" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="70" cy="70" r="44" fill="none" stroke="currentColor" stroke-width="1.6"/><text class="pass-ring"><textPath href="#pass-stamp-0008" textLength="328" lengthAdjust="spacingAndGlyphs">PHILPOSIUM ’27 · MARMARA · EKİP KARTI · </textPath></text><text x="70" y="68" text-anchor="middle" class="pass-seal-title">PHILPOSIUM</text><text x="70" y="85" text-anchor="middle" class="pass-seal-status">ONAYLI</text></g></svg></div>
+      </div>
+    </figure>
+<figure class="op pass" id="ekip-karti-0009" aria-labelledby="pass-name-0009" tabindex="-1" data-team-pass>
+      <span class="pass-strap" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="48.6" y1="100" x2="34" y2="0"/><line x1="51.4" y1="100" x2="66" y2="0"/></svg></span>
+      <div class="pass-card">
+        <span class="pass-slot" aria-hidden="true"></span>
+        <div class="pass-top mk"><span>PHILPOSIUM ’27 · EKİP KARTI</span><span>№ 0009</span></div>
+        <div class="op-v" data-label="ONAYLI">
+          <img class="op-photo" src="../assets/gallery/met-251787.webp" alt="Filozof Khrysippos’un Mermer Portresi" loading="lazy" draggable="false">
+          <canvas class="op-ht" aria-hidden="true"></canvas>
+          <button class="pass-photo-control" type="button" aria-label="Portre mürekkebini aç veya geri getir" aria-pressed="false" hidden></button>
+        </div>
+        <div class="pass-f mk">
+          <h2 class="pass-n"><span class="pn-n" id="pass-name-0009">Örnek üye 07</span><span class="pn-r">Değerlendirme İrtibatı</span></h2>
+          <b>Katkı</b><span>Bildiri süreci</span>
+        </div>
+        <div class="pass-bottom">
+          <div class="pass-hint mk" aria-hidden="true" hidden>
+            <span class="ph-a">◍ Portrede gezdirin · Termokromik mürekkep</span>
+            <span class="ph-b">✳ Basılı tutun · Etiket basın</span>
+            <span class="ph-touch">◍ Portreyi sürükleyin veya dokunup mühürleyin</span>
+          </div>
+          <div class="pass-bc"><svg class="bc" data-bc="PH-0009" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        </div>
+        <div class="pass-stamp" aria-hidden="true"><svg viewBox="0 0 140 140"><defs><path id="pass-stamp-0009" d="M70 70 m-53 0 a53 53 0 1 1 106 0 a53 53 0 1 1 -106 0"/></defs><g><circle cx="70" cy="70" r="67" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="70" cy="70" r="44" fill="none" stroke="currentColor" stroke-width="1.6"/><text class="pass-ring"><textPath href="#pass-stamp-0009" textLength="328" lengthAdjust="spacingAndGlyphs">PHILPOSIUM ’27 · MARMARA · EKİP KARTI · </textPath></text><text x="70" y="68" text-anchor="middle" class="pass-seal-title">PHILPOSIUM</text><text x="70" y="85" text-anchor="middle" class="pass-seal-status">ONAYLI</text></g></svg></div>
+      </div>
+    </figure>
+<figure class="op pass" id="ekip-karti-0010" aria-labelledby="pass-name-0010" tabindex="-1" data-team-pass>
+      <span class="pass-strap" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="48.6" y1="100" x2="34" y2="0"/><line x1="51.4" y1="100" x2="66" y2="0"/></svg></span>
+      <div class="pass-card">
+        <span class="pass-slot" aria-hidden="true"></span>
+        <div class="pass-top mk"><span>PHILPOSIUM ’27 · EKİP KARTI</span><span>№ 0010</span></div>
+        <div class="op-v" data-label="ONAYLI">
+          <img class="op-photo" src="../assets/gallery/met-251787.webp" alt="Filozof Khrysippos’un Mermer Portresi" loading="lazy" draggable="false">
+          <canvas class="op-ht" aria-hidden="true"></canvas>
+          <button class="pass-photo-control" type="button" aria-label="Portre mürekkebini aç veya geri getir" aria-pressed="false" hidden></button>
+        </div>
+        <div class="pass-f mk">
+          <h2 class="pass-n"><span class="pn-n" id="pass-name-0010">Örnek üye 08</span><span class="pn-r">Bildiri Editörü</span></h2>
+          <b>Katkı</b><span>Bildiri süreci</span>
+        </div>
+        <div class="pass-bottom">
+          <div class="pass-hint mk" aria-hidden="true" hidden>
+            <span class="ph-a">◍ Portrede gezdirin · Termokromik mürekkep</span>
+            <span class="ph-b">✳ Basılı tutun · Etiket basın</span>
+            <span class="ph-touch">◍ Portreyi sürükleyin veya dokunup mühürleyin</span>
+          </div>
+          <div class="pass-bc"><svg class="bc" data-bc="PH-0010" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        </div>
+        <div class="pass-stamp" aria-hidden="true"><svg viewBox="0 0 140 140"><defs><path id="pass-stamp-0010" d="M70 70 m-53 0 a53 53 0 1 1 106 0 a53 53 0 1 1 -106 0"/></defs><g><circle cx="70" cy="70" r="67" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="70" cy="70" r="44" fill="none" stroke="currentColor" stroke-width="1.6"/><text class="pass-ring"><textPath href="#pass-stamp-0010" textLength="328" lengthAdjust="spacingAndGlyphs">PHILPOSIUM ’27 · MARMARA · EKİP KARTI · </textPath></text><text x="70" y="68" text-anchor="middle" class="pass-seal-title">PHILPOSIUM</text><text x="70" y="85" text-anchor="middle" class="pass-seal-status">ONAYLI</text></g></svg></div>
+      </div>
+    </figure>
+<figure class="op pass" id="ekip-karti-0011" aria-labelledby="pass-name-0011" tabindex="-1" data-team-pass>
+      <span class="pass-strap" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="48.6" y1="100" x2="34" y2="0"/><line x1="51.4" y1="100" x2="66" y2="0"/></svg></span>
+      <div class="pass-card">
+        <span class="pass-slot" aria-hidden="true"></span>
+        <div class="pass-top mk"><span>PHILPOSIUM ’27 · EKİP KARTI</span><span>№ 0011</span></div>
+        <div class="op-v" data-label="ONAYLI">
+          <img class="op-photo" src="../assets/gallery/met-251787.webp" alt="Filozof Khrysippos’un Mermer Portresi" loading="lazy" draggable="false">
+          <canvas class="op-ht" aria-hidden="true"></canvas>
+          <button class="pass-photo-control" type="button" aria-label="Portre mürekkebini aç veya geri getir" aria-pressed="false" hidden></button>
+        </div>
+        <div class="pass-f mk">
+          <h2 class="pass-n"><span class="pn-n" id="pass-name-0011">Örnek üye 09</span><span class="pn-r">İletişim Koordinatörü</span></h2>
+          <b>Katkı</b><span>Etkinlik iletişimi</span>
+        </div>
+        <div class="pass-bottom">
+          <div class="pass-hint mk" aria-hidden="true" hidden>
+            <span class="ph-a">◍ Portrede gezdirin · Termokromik mürekkep</span>
+            <span class="ph-b">✳ Basılı tutun · Etiket basın</span>
+            <span class="ph-touch">◍ Portreyi sürükleyin veya dokunup mühürleyin</span>
+          </div>
+          <div class="pass-bc"><svg class="bc" data-bc="PH-0011" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        </div>
+        <div class="pass-stamp" aria-hidden="true"><svg viewBox="0 0 140 140"><defs><path id="pass-stamp-0011" d="M70 70 m-53 0 a53 53 0 1 1 106 0 a53 53 0 1 1 -106 0"/></defs><g><circle cx="70" cy="70" r="67" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="70" cy="70" r="44" fill="none" stroke="currentColor" stroke-width="1.6"/><text class="pass-ring"><textPath href="#pass-stamp-0011" textLength="328" lengthAdjust="spacingAndGlyphs">PHILPOSIUM ’27 · MARMARA · EKİP KARTI · </textPath></text><text x="70" y="68" text-anchor="middle" class="pass-seal-title">PHILPOSIUM</text><text x="70" y="85" text-anchor="middle" class="pass-seal-status">ONAYLI</text></g></svg></div>
+      </div>
+    </figure>
+<figure class="op pass" id="ekip-karti-0012" aria-labelledby="pass-name-0012" tabindex="-1" data-team-pass>
+      <span class="pass-strap" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="48.6" y1="100" x2="34" y2="0"/><line x1="51.4" y1="100" x2="66" y2="0"/></svg></span>
+      <div class="pass-card">
+        <span class="pass-slot" aria-hidden="true"></span>
+        <div class="pass-top mk"><span>PHILPOSIUM ’27 · EKİP KARTI</span><span>№ 0012</span></div>
+        <div class="op-v" data-label="ONAYLI">
+          <img class="op-photo" src="../assets/gallery/met-251787.webp" alt="Filozof Khrysippos’un Mermer Portresi" loading="lazy" draggable="false">
+          <canvas class="op-ht" aria-hidden="true"></canvas>
+          <button class="pass-photo-control" type="button" aria-label="Portre mürekkebini aç veya geri getir" aria-pressed="false" hidden></button>
+        </div>
+        <div class="pass-f mk">
+          <h2 class="pass-n"><span class="pn-n" id="pass-name-0012">Örnek üye 10</span><span class="pn-r">Sosyal Medya Sorumlusu</span></h2>
+          <b>Katkı</b><span>Etkinlik iletişimi</span>
+        </div>
+        <div class="pass-bottom">
+          <div class="pass-hint mk" aria-hidden="true" hidden>
+            <span class="ph-a">◍ Portrede gezdirin · Termokromik mürekkep</span>
+            <span class="ph-b">✳ Basılı tutun · Etiket basın</span>
+            <span class="ph-touch">◍ Portreyi sürükleyin veya dokunup mühürleyin</span>
+          </div>
+          <div class="pass-bc"><svg class="bc" data-bc="PH-0012" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        </div>
+        <div class="pass-stamp" aria-hidden="true"><svg viewBox="0 0 140 140"><defs><path id="pass-stamp-0012" d="M70 70 m-53 0 a53 53 0 1 1 106 0 a53 53 0 1 1 -106 0"/></defs><g><circle cx="70" cy="70" r="67" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="70" cy="70" r="44" fill="none" stroke="currentColor" stroke-width="1.6"/><text class="pass-ring"><textPath href="#pass-stamp-0012" textLength="328" lengthAdjust="spacingAndGlyphs">PHILPOSIUM ’27 · MARMARA · EKİP KARTI · </textPath></text><text x="70" y="68" text-anchor="middle" class="pass-seal-title">PHILPOSIUM</text><text x="70" y="85" text-anchor="middle" class="pass-seal-status">ONAYLI</text></g></svg></div>
+      </div>
+    </figure>
+<figure class="op pass" id="ekip-karti-0013" aria-labelledby="pass-name-0013" tabindex="-1" data-team-pass>
+      <span class="pass-strap" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="48.6" y1="100" x2="34" y2="0"/><line x1="51.4" y1="100" x2="66" y2="0"/></svg></span>
+      <div class="pass-card">
+        <span class="pass-slot" aria-hidden="true"></span>
+        <div class="pass-top mk"><span>PHILPOSIUM ’27 · EKİP KARTI</span><span>№ 0013</span></div>
+        <div class="op-v" data-label="ONAYLI">
+          <img class="op-photo" src="../assets/gallery/met-251787.webp" alt="Filozof Khrysippos’un Mermer Portresi" loading="lazy" draggable="false">
+          <canvas class="op-ht" aria-hidden="true"></canvas>
+          <button class="pass-photo-control" type="button" aria-label="Portre mürekkebini aç veya geri getir" aria-pressed="false" hidden></button>
+        </div>
+        <div class="pass-f mk">
+          <h2 class="pass-n"><span class="pn-n" id="pass-name-0013">Örnek üye 11</span><span class="pn-r">Katılımcı İrtibatı</span></h2>
+          <b>Katkı</b><span>Etkinlik iletişimi</span>
+        </div>
+        <div class="pass-bottom">
+          <div class="pass-hint mk" aria-hidden="true" hidden>
+            <span class="ph-a">◍ Portrede gezdirin · Termokromik mürekkep</span>
+            <span class="ph-b">✳ Basılı tutun · Etiket basın</span>
+            <span class="ph-touch">◍ Portreyi sürükleyin veya dokunup mühürleyin</span>
+          </div>
+          <div class="pass-bc"><svg class="bc" data-bc="PH-0013" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        </div>
+        <div class="pass-stamp" aria-hidden="true"><svg viewBox="0 0 140 140"><defs><path id="pass-stamp-0013" d="M70 70 m-53 0 a53 53 0 1 1 106 0 a53 53 0 1 1 -106 0"/></defs><g><circle cx="70" cy="70" r="67" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="70" cy="70" r="44" fill="none" stroke="currentColor" stroke-width="1.6"/><text class="pass-ring"><textPath href="#pass-stamp-0013" textLength="328" lengthAdjust="spacingAndGlyphs">PHILPOSIUM ’27 · MARMARA · EKİP KARTI · </textPath></text><text x="70" y="68" text-anchor="middle" class="pass-seal-title">PHILPOSIUM</text><text x="70" y="85" text-anchor="middle" class="pass-seal-status">ONAYLI</text></g></svg></div>
+      </div>
+    </figure>
+<figure class="op pass" id="ekip-karti-0014" aria-labelledby="pass-name-0014" tabindex="-1" data-team-pass>
+      <span class="pass-strap" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="48.6" y1="100" x2="34" y2="0"/><line x1="51.4" y1="100" x2="66" y2="0"/></svg></span>
+      <div class="pass-card">
+        <span class="pass-slot" aria-hidden="true"></span>
+        <div class="pass-top mk"><span>PHILPOSIUM ’27 · EKİP KARTI</span><span>№ 0014</span></div>
+        <div class="op-v" data-label="ONAYLI">
+          <img class="op-photo" src="../assets/gallery/met-251787.webp" alt="Filozof Khrysippos’un Mermer Portresi" loading="lazy" draggable="false">
+          <canvas class="op-ht" aria-hidden="true"></canvas>
+          <button class="pass-photo-control" type="button" aria-label="Portre mürekkebini aç veya geri getir" aria-pressed="false" hidden></button>
+        </div>
+        <div class="pass-f mk">
+          <h2 class="pass-n"><span class="pn-n" id="pass-name-0014">Örnek üye 12</span><span class="pn-r">Görsel İletişim Sorumlusu</span></h2>
+          <b>Katkı</b><span>Etkinlik iletişimi</span>
+        </div>
+        <div class="pass-bottom">
+          <div class="pass-hint mk" aria-hidden="true" hidden>
+            <span class="ph-a">◍ Portrede gezdirin · Termokromik mürekkep</span>
+            <span class="ph-b">✳ Basılı tutun · Etiket basın</span>
+            <span class="ph-touch">◍ Portreyi sürükleyin veya dokunup mühürleyin</span>
+          </div>
+          <div class="pass-bc"><svg class="bc" data-bc="PH-0014" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        </div>
+        <div class="pass-stamp" aria-hidden="true"><svg viewBox="0 0 140 140"><defs><path id="pass-stamp-0014" d="M70 70 m-53 0 a53 53 0 1 1 106 0 a53 53 0 1 1 -106 0"/></defs><g><circle cx="70" cy="70" r="67" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="70" cy="70" r="44" fill="none" stroke="currentColor" stroke-width="1.6"/><text class="pass-ring"><textPath href="#pass-stamp-0014" textLength="328" lengthAdjust="spacingAndGlyphs">PHILPOSIUM ’27 · MARMARA · EKİP KARTI · </textPath></text><text x="70" y="68" text-anchor="middle" class="pass-seal-title">PHILPOSIUM</text><text x="70" y="85" text-anchor="middle" class="pass-seal-status">ONAYLI</text></g></svg></div>
+      </div>
+    </figure>
+<figure class="op pass" id="ekip-karti-0015" aria-labelledby="pass-name-0015" tabindex="-1" data-team-pass>
+      <span class="pass-strap" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="48.6" y1="100" x2="34" y2="0"/><line x1="51.4" y1="100" x2="66" y2="0"/></svg></span>
+      <div class="pass-card">
+        <span class="pass-slot" aria-hidden="true"></span>
+        <div class="pass-top mk"><span>PHILPOSIUM ’27 · EKİP KARTI</span><span>№ 0015</span></div>
+        <div class="op-v" data-label="ONAYLI">
+          <img class="op-photo" src="../assets/gallery/met-251787.webp" alt="Filozof Khrysippos’un Mermer Portresi" loading="lazy" draggable="false">
+          <canvas class="op-ht" aria-hidden="true"></canvas>
+          <button class="pass-photo-control" type="button" aria-label="Portre mürekkebini aç veya geri getir" aria-pressed="false" hidden></button>
+        </div>
+        <div class="pass-f mk">
+          <h2 class="pass-n"><span class="pn-n" id="pass-name-0015">Örnek üye 13</span><span class="pn-r">Ön Yüz Geliştiricisi</span></h2>
+          <b>Katkı</b><span>Web tasarımı</span>
+        </div>
+        <div class="pass-bottom">
+          <div class="pass-hint mk" aria-hidden="true" hidden>
+            <span class="ph-a">◍ Portrede gezdirin · Termokromik mürekkep</span>
+            <span class="ph-b">✳ Basılı tutun · Etiket basın</span>
+            <span class="ph-touch">◍ Portreyi sürükleyin veya dokunup mühürleyin</span>
+          </div>
+          <div class="pass-bc"><svg class="bc" data-bc="PH-0015" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        </div>
+        <div class="pass-stamp" aria-hidden="true"><svg viewBox="0 0 140 140"><defs><path id="pass-stamp-0015" d="M70 70 m-53 0 a53 53 0 1 1 106 0 a53 53 0 1 1 -106 0"/></defs><g><circle cx="70" cy="70" r="67" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="70" cy="70" r="44" fill="none" stroke="currentColor" stroke-width="1.6"/><text class="pass-ring"><textPath href="#pass-stamp-0015" textLength="328" lengthAdjust="spacingAndGlyphs">PHILPOSIUM ’27 · MARMARA · EKİP KARTI · </textPath></text><text x="70" y="68" text-anchor="middle" class="pass-seal-title">PHILPOSIUM</text><text x="70" y="85" text-anchor="middle" class="pass-seal-status">ONAYLI</text></g></svg></div>
+      </div>
+    </figure>
+<figure class="op pass" id="ekip-karti-0016" aria-labelledby="pass-name-0016" tabindex="-1" data-team-pass>
+      <span class="pass-strap" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="48.6" y1="100" x2="34" y2="0"/><line x1="51.4" y1="100" x2="66" y2="0"/></svg></span>
+      <div class="pass-card">
+        <span class="pass-slot" aria-hidden="true"></span>
+        <div class="pass-top mk"><span>PHILPOSIUM ’27 · EKİP KARTI</span><span>№ 0016</span></div>
+        <div class="op-v" data-label="ONAYLI">
+          <img class="op-photo" src="../assets/gallery/met-251787.webp" alt="Filozof Khrysippos’un Mermer Portresi" loading="lazy" draggable="false">
+          <canvas class="op-ht" aria-hidden="true"></canvas>
+          <button class="pass-photo-control" type="button" aria-label="Portre mürekkebini aç veya geri getir" aria-pressed="false" hidden></button>
+        </div>
+        <div class="pass-f mk">
+          <h2 class="pass-n"><span class="pn-n" id="pass-name-0016">Örnek üye 14</span><span class="pn-r">Web İçerik Editörü</span></h2>
+          <b>Katkı</b><span>Web tasarımı</span>
+        </div>
+        <div class="pass-bottom">
+          <div class="pass-hint mk" aria-hidden="true" hidden>
+            <span class="ph-a">◍ Portrede gezdirin · Termokromik mürekkep</span>
+            <span class="ph-b">✳ Basılı tutun · Etiket basın</span>
+            <span class="ph-touch">◍ Portreyi sürükleyin veya dokunup mühürleyin</span>
+          </div>
+          <div class="pass-bc"><svg class="bc" data-bc="PH-0016" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        </div>
+        <div class="pass-stamp" aria-hidden="true"><svg viewBox="0 0 140 140"><defs><path id="pass-stamp-0016" d="M70 70 m-53 0 a53 53 0 1 1 106 0 a53 53 0 1 1 -106 0"/></defs><g><circle cx="70" cy="70" r="67" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="70" cy="70" r="44" fill="none" stroke="currentColor" stroke-width="1.6"/><text class="pass-ring"><textPath href="#pass-stamp-0016" textLength="328" lengthAdjust="spacingAndGlyphs">PHILPOSIUM ’27 · MARMARA · EKİP KARTI · </textPath></text><text x="70" y="68" text-anchor="middle" class="pass-seal-title">PHILPOSIUM</text><text x="70" y="85" text-anchor="middle" class="pass-seal-status">ONAYLI</text></g></svg></div>
+      </div>
+    </figure></div>
+    </div>
+    <section class="team-map" id="katkilar" aria-labelledby="katki-baslik">
+      <div class="strike" data-team-strike hidden>
+        <div class="strike-stick">
+          <div class="strike-fill" aria-hidden="true"></div>
+          <div class="strike-head layout">
+            <a href="#katki-listesi">Listeye geç <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="team-contributions" id="katki-listesi" tabindex="-1" data-team-contributions>
+        <div class="layout team-contributions__inner">
+          <h2 id="katki-baslik">Katkılar</h2>
+          <ol class="team-contributions__list" role="list">
+            <li class="team-contribution">
+              <span class="team-contribution__index mk" aria-hidden="true">[01]</span>
+              <h3 class="team-contribution__label"><button type="button" aria-expanded="false" aria-controls="team-people-programme">Program</button></h3>
+              <div class="team-contribution__detail">
+                <p class="team-contribution__person">Düzenleme ekibi</p>
+                <p>Sempozyumun oturumlarını ve sunum takvimini planlar.</p>
+              </div>
+              <ul class="team-members" id="team-people-programme" role="list" hidden>
+                <li><a class="team-member" href="#ekip-karti-0001">
+                  <img src="../assets/gallery/met-251787-thumb.webp" width="46" height="57" alt="" loading="lazy">
+                  <span><strong>Düzenleme ekibi</strong><small>Öğrenci ekibi</small></span>
+                </a></li>
+<li><a class="team-member" href="#ekip-karti-0003">
+                  <img src="../assets/gallery/met-251787-thumb.webp" width="46" height="57" alt="" loading="lazy">
+                  <span><strong>Örnek üye 01</strong><small>Program Koordinatörü</small></span>
+                </a></li>
+<li><a class="team-member" href="#ekip-karti-0004">
+                  <img src="../assets/gallery/met-251787-thumb.webp" width="46" height="57" alt="" loading="lazy">
+                  <span><strong>Örnek üye 02</strong><small>Oturum Moderatörü</small></span>
+                </a></li>
+<li><a class="team-member" href="#ekip-karti-0005">
+                  <img src="../assets/gallery/met-251787-thumb.webp" width="46" height="57" alt="" loading="lazy">
+                  <span><strong>Örnek üye 03</strong><small>Konuşmacı Sorumlusu</small></span>
+                </a></li>
+<li><a class="team-member" href="#ekip-karti-0006">
+                  <img src="../assets/gallery/met-251787-thumb.webp" width="46" height="57" alt="" loading="lazy">
+                  <span><strong>Örnek üye 04</strong><small>Etkinlik Akışı Sorumlusu</small></span>
+                </a></li>
+              </ul>
+            </li>
+<li class="team-contribution">
+              <span class="team-contribution__index mk" aria-hidden="true">[02]</span>
+              <h3 class="team-contribution__label"><button type="button" aria-expanded="false" aria-controls="team-people-papers">Bildiri süreci</button></h3>
+              <div class="team-contribution__detail">
+                <p class="team-contribution__person">Düzenleme ekibi</p>
+                <p>Bildiri çağrısını ve başvuru sürecini yürütür, değerlendirme takvimini koordine eder.</p>
+              </div>
+              <ul class="team-members" id="team-people-papers" role="list" hidden>
+                <li><a class="team-member" href="#ekip-karti-0001">
+                  <img src="../assets/gallery/met-251787-thumb.webp" width="46" height="57" alt="" loading="lazy">
+                  <span><strong>Düzenleme ekibi</strong><small>Öğrenci ekibi</small></span>
+                </a></li>
+<li><a class="team-member" href="#ekip-karti-0007">
+                  <img src="../assets/gallery/met-251787-thumb.webp" width="46" height="57" alt="" loading="lazy">
+                  <span><strong>Örnek üye 05</strong><small>Bildiri Koordinatörü</small></span>
+                </a></li>
+<li><a class="team-member" href="#ekip-karti-0008">
+                  <img src="../assets/gallery/met-251787-thumb.webp" width="46" height="57" alt="" loading="lazy">
+                  <span><strong>Örnek üye 06</strong><small>Başvuru Takip Sorumlusu</small></span>
+                </a></li>
+<li><a class="team-member" href="#ekip-karti-0009">
+                  <img src="../assets/gallery/met-251787-thumb.webp" width="46" height="57" alt="" loading="lazy">
+                  <span><strong>Örnek üye 07</strong><small>Değerlendirme İrtibatı</small></span>
+                </a></li>
+<li><a class="team-member" href="#ekip-karti-0010">
+                  <img src="../assets/gallery/met-251787-thumb.webp" width="46" height="57" alt="" loading="lazy">
+                  <span><strong>Örnek üye 08</strong><small>Bildiri Editörü</small></span>
+                </a></li>
+              </ul>
+            </li>
+<li class="team-contribution">
+              <span class="team-contribution__index mk" aria-hidden="true">[03]</span>
+              <h3 class="team-contribution__label"><button type="button" aria-expanded="false" aria-controls="team-people-communications">Etkinlik iletişimi</button></h3>
+              <div class="team-contribution__detail">
+                <p class="team-contribution__person">Düzenleme ekibi</p>
+                <p>Katılımcılarla iletişimi, etkinlik duyurularını ve bilgilendirmeleri yürütür.</p>
+              </div>
+              <ul class="team-members" id="team-people-communications" role="list" hidden>
+                <li><a class="team-member" href="#ekip-karti-0001">
+                  <img src="../assets/gallery/met-251787-thumb.webp" width="46" height="57" alt="" loading="lazy">
+                  <span><strong>Düzenleme ekibi</strong><small>Öğrenci ekibi</small></span>
+                </a></li>
+<li><a class="team-member" href="#ekip-karti-0011">
+                  <img src="../assets/gallery/met-251787-thumb.webp" width="46" height="57" alt="" loading="lazy">
+                  <span><strong>Örnek üye 09</strong><small>İletişim Koordinatörü</small></span>
+                </a></li>
+<li><a class="team-member" href="#ekip-karti-0012">
+                  <img src="../assets/gallery/met-251787-thumb.webp" width="46" height="57" alt="" loading="lazy">
+                  <span><strong>Örnek üye 10</strong><small>Sosyal Medya Sorumlusu</small></span>
+                </a></li>
+<li><a class="team-member" href="#ekip-karti-0013">
+                  <img src="../assets/gallery/met-251787-thumb.webp" width="46" height="57" alt="" loading="lazy">
+                  <span><strong>Örnek üye 11</strong><small>Katılımcı İrtibatı</small></span>
+                </a></li>
+<li><a class="team-member" href="#ekip-karti-0014">
+                  <img src="../assets/gallery/met-251787-thumb.webp" width="46" height="57" alt="" loading="lazy">
+                  <span><strong>Örnek üye 12</strong><small>Görsel İletişim Sorumlusu</small></span>
+                </a></li>
+              </ul>
+            </li>
+<li class="team-contribution">
+              <span class="team-contribution__index mk" aria-hidden="true">[04]</span>
+              <h3 class="team-contribution__label"><button type="button" aria-expanded="false" aria-controls="team-people-web">Web tasarımı</button></h3>
+              <div class="team-contribution__detail">
+                <p class="team-contribution__person">Ömer Faruk Gülsarı</p>
+                <p>Philposium’un web sitesini tasarladı ve geliştirdi.</p>
+                <a href="../credits.txt">Site künyesi<svg aria-hidden="true"><use href="#i-diag"/></svg></a>
+              </div>
+              <ul class="team-members" id="team-people-web" role="list" hidden>
+                <li><a class="team-member" href="#ekip-karti-0002">
+                  <img src="../assets/gallery/met-251787-thumb.webp" width="46" height="57" alt="" loading="lazy">
+                  <span><strong>Ömer Faruk Gülsarı</strong><small>Web tasarımı ve geliştirme</small></span>
+                </a></li>
+<li><a class="team-member" href="#ekip-karti-0015">
+                  <img src="../assets/gallery/met-251787-thumb.webp" width="46" height="57" alt="" loading="lazy">
+                  <span><strong>Örnek üye 13</strong><small>Ön Yüz Geliştiricisi</small></span>
+                </a></li>
+<li><a class="team-member" href="#ekip-karti-0016">
+                  <img src="../assets/gallery/met-251787-thumb.webp" width="46" height="57" alt="" loading="lazy">
+                  <span><strong>Örnek üye 14</strong><small>Web İçerik Editörü</small></span>
+                </a></li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <div class="team-tag" data-team-tag aria-hidden="true" inert>
+      <div class="team-tag__head"><p data-team-tag-title></p><img src="../design/phil-logo-kiwi.svg" width="25" height="19" alt=""></div>
+      <ul class="team-members" data-team-tag-people></ul>
+    </div>
+    <section class="team-contact layout" aria-labelledby="team-contact-title">
+      <h2 id="team-contact-title">Ekibe ulaşın</h2>
+      <a class="round-link" href="../iletisim.html"><span class="round-link__arrow"><svg aria-hidden="true"><use href="#i-right"/></svg></span><span>İletişim formu</span></a>
+    </section>
+  </div></main>
   <footer class="closing">
     <div class="site-footer layout"><a class="wordmark" href="../index.html" aria-label="Philposium · Ana sayfa"><img src="../design/phil-logo-text.svg" width="415" height="93" alt="Philposium"></a><nav aria-label="Alt menü"><a href="../2027-bildiri-cagrisi.html">2027 Bildiri Çağrısı</a><a href="../arsiv.html">Arşiv</a><a href="../iletisim.html">İletişim</a><a href="../site-haritasi.html">Site Haritası</a></nav>
     <a class="circle-button" href="#top" aria-label="Başa dön"><svg aria-hidden="true"><use href="#i-up"/></svg></a></div>

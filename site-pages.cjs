@@ -7,6 +7,7 @@ const { philGallery } = window;
 const { selections, ufuk, issue } = require('./blog-data.js');
 const { renderGuide } = require('./guide-content.cjs');
 const { renderCall } = require('./call-content.cjs');
+const { renderTeam } = require('./team-content.cjs');
 
 const routes = {
   home: ['index.html', 'en/index.html', 'Ana sayfa', 'Home'],
@@ -27,7 +28,7 @@ const canonicalUrl = filename => origin + '/' + filename.replace(/index\.html$/,
 const descriptions = {
   home: ['Marmara Üniversitesi Felsefe öğrencilerinin yürüttüğü Philposium lisans felsefe sempozyumu. Bildiri çağrısı, başvuru takvimi ve akademik kaynaklar.', 'Philposium is an undergraduate philosophy symposium run by philosophy students at Marmara University. Explore the call for papers, dates and academic resources.'],
   about: ['Philposium’u tanıyın: Marmara Üniversitesi Felsefe öğrencilerinin yürüttüğü lisans felsefe sempozyumunun amacı ve çalışma alanı.', 'Meet Philposium, an undergraduate philosophy symposium run by philosophy students at Marmara University, and learn about its purpose.'],
-  team: ['Philposium öğrenci ekibi: program, bildiri süreci ve etkinlik iletişimi için ekip bilgileri ve iletişim bağlantısı.', 'Meet the Philposium student team coordinating the programme, paper submissions and event communications.'],
+  team: ['Philposium ekibini tanıyın. Programı, bildiri sürecini, etkinlik iletişimini ve web sitesini hazırlayanların katkılarını keşfedin.', 'Meet the Philposium team and explore the contributions behind the programme, submissions, communications and website.'],
   call: ['Philposium 2027 lisans felsefe sempozyumu: 20–21 Nisan, Marmara Üniversitesi Göztepe Kampüsü, İstanbul. Bildiri özeti için son başvuru: 25 Ocak 2027.', 'Philposium 2027 undergraduate philosophy symposium, 20–21 April at Marmara University, Göztepe Campus, Istanbul. Abstract deadline: 25 January 2027.'],
   gallery: ['Philposium Galerisi: The Met açık erişim koleksiyonundan sanat eserlerini ve eser bilgilerini keşfedin.', 'Explore artworks and collection records from The Met’s Open Access collection in the Philposium Gallery.'],
   blog: ['Ufuk Felsefe Dergisi’nden seçilmiş felsefe yazıları, çeviriler ve söyleşiler. Yazar bilgileri ve özgün metinlere bağlantılar.', 'Selected philosophy essays, translations and interviews from Ufuk Felsefe Dergisi, with author credits and links to the original Turkish texts.'],
@@ -191,8 +192,7 @@ function render(page, lang) {
       <div class="prose"><p>${intro}</p><p>${T('Sempozyum, lisans öğrencilerini araştırmalarını sunmak ve birbirlerinin çalışmalarını tartışmak üzere bir araya getirir.', 'The symposium brings undergraduate students together to present their research and discuss one another’s work.')}</p>
       <nav class="related-links" aria-label="${T('Bizi Tanıyın bağlantıları','About Us links')}">${link('team')}${link('call')}${link('contact')}</nav></div></div></div>`;
   } else if (page === 'team') {
-    content = `<div class="page layout"><nav class="breadcrumb" aria-label="${T('Sayfa yolu','Breadcrumb')}">${link('about')} / ${label(page)}</nav>${heading(label(page),intro)}
-      <div class="prose"><p>${T('Öğrenci ekibi, sempozyumun programını, bildiri sürecini ve etkinlik iletişimini yürütür.', 'The student team coordinates the programme, the paper submission process and event communications.')}</p>${roundLink(url('contact'),T('Ekibe ulaşın','Contact the team'))}</div></div>`;
+    content = renderTeam({ T, label, url, icon, asset, roundLink, escape, lang, portrait: philGallery[0] });
   } else if (page === 'call') {
     content = renderCall(T, label(page), roundLink, newsletter, renderResources());
   } else if (page === 'gallery') {
@@ -227,6 +227,7 @@ function render(page, lang) {
     'site.js', 'pointer-fluid.js',
     ...(withGallery ? ['assets/vendor/hammer.min.js','orbital.js'] : []),
     ...(withForms ? ['forms.js'] : []),
+    ...(page === 'team' ? ['team.js'] : []),
   ];
   return `<!doctype html>
 <html lang="${lang}">
@@ -320,7 +321,7 @@ function render(page, lang) {
   }).replace(/</g, '\\u003c')}</script>
   <link rel="stylesheet" href="${asset('site.css')}">
   ${withForms ? `<link rel="stylesheet" href="${asset('forms.css')}">` : ''}
-  ${scripts.map(src => `<script src="${asset(src)}" defer></script>`).join('\n  ')}
+  ${page === 'team' ? `<link rel="stylesheet" href="${asset('team.css')}">\n  ` : ''}${scripts.map(src => `<script src="${asset(src)}" defer></script>`).join('\n  ')}
 </head>
 <body id="top" class="${home ? 'home-page' : 'inner-page'}">
   <canvas class="pointer-fluid" aria-hidden="true"></canvas>
