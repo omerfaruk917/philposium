@@ -106,21 +106,17 @@
 
     function fit() {
       if (!box.clientWidth || !box.clientHeight) return;
-      const height = Math.round(N * box.clientHeight / box.clientWidth);
-      if (cv.width === N && cv.height === height) return;
-      NH = height;
+      const canvasHeight = Math.round(N * box.clientHeight / box.clientWidth);
+      if (cv.width === N && cv.height === canvasHeight) return;
+      NH = canvasHeight;
       cv.width = print.width = N;
       cv.height = print.height = NH;
-      const vw = photo.naturalWidth, vh = photo.naturalHeight, ar = N / NH;
-      let cX = 0, cY = 0, cW = vw, cH = vh;
-      if (vw / vh > ar) {
-        cW = vh * ar;
-        cX = (vw - cW) / 2;
-      } else {
-        cH = vw / ar;
-        cY = (vh - cH) / 2;
-      }
-      printContext.drawImage(photo, cX, cY, cW, cH, 0, 0, N, NH);
+      const scale = Math.min(N / photo.naturalWidth, NH / photo.naturalHeight);
+      const width = photo.naturalWidth * scale;
+      const height = photo.naturalHeight * scale;
+      const x = (N - width) / 2;
+      const y = (NH - height) / 2;
+      printContext.drawImage(photo, x, y, width, height);
       try {
         const im = printContext.getImageData(0, 0, N, NH);
         const px = im.data;
@@ -135,7 +131,7 @@
         // Browsers may block pixel reads when the static page is opened from disk.
         printContext.globalCompositeOperation = 'color';
         printContext.fillStyle = 'rgb(' + I.join(',') + ')';
-        printContext.fillRect(0, 0, N, NH);
+        printContext.fillRect(x, y, width, height);
       }
       draw();
     }
@@ -448,7 +444,6 @@
       for (const [selector, className] of [
         ['.team-contribution__index', 'n'],
         ['.team-contribution__label', 't'],
-        ['.team-contribution__person', 'c'],
       ]) {
         const piece = document.createElement('span');
         piece.className = className;
@@ -482,45 +477,53 @@
 
   let scene = null;
   let tick = 0;
+  let lastProgress = -1;
 
   /* The original ink map draws the same strand twice, then clips the paper-coloured copy to the expanding ink. */
   function build() {
     const w = stick.clientWidth, h = stick.clientHeight;
     const mobile = narrow.matches;
     const ix = w * .52, iy = h * .47;
-    const positions = [[.085,.21],[.66,.22],[.69,.68],[.115,.72]];
-    const mobilePositions = [[.055,.25],[.62,.36],[.62,.65],[.055,.78]];
+    const labelsPerSide = Math.ceil(ink.labs.length / 2);
+    const inset = Math.max(14, w * (mobile ? .055 : .11));
     let g = mobile ? '<g>' : '<g filter="url(#team-ink)">';
+    const spineX = y => ix + Math.sin(y * .021) * 3.5;
+    const spineEnd = mobile ? h * .88 : iy;
     const drip = [[ix + w * .012, -4]];
-    for (let yy = -2; yy <= iy; yy += 12) drip.push([ix + Math.sin(yy * .021) * 3.5, yy]);
-    drip.push([ix, iy]);
+    for (let yy = -2; yy < spineEnd; yy += 12) drip.push([spineX(yy), yy]);
+    drip.push([mobile ? spineX(spineEnd) : ix, spineEnd]);
     const coordinates = pts => pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L');
     g += '<path class="drop" d="M' + coordinates(drip) + '" pathLength="1" stroke-width="1.4"/>';
     ink.labs.forEach((a, i) => {
-      const TT = mobile ? mobilePositions : positions;
-      const [fx, fy] = TT[i] ?? [i % 2 ? .67 : .08, .16 + i * (.7 / ink.labs.length)];
+      const onLeft = i % 2 === 0;
       const aw = a.offsetWidth;
-      const lx = Math.max(10, Math.min(fx * w, w - aw - 16));
-      const ly = fy * h;
+      const lx = onLeft ? inset : w - inset - aw;
+      const position = mobile ? i / Math.max(1, ink.labs.length - 1) : Math.floor(i / 2) / Math.max(1, labelsPerSide - 1);
+      const ey = h * (.15 + .69 * position);
+      const ly = ey - a.offsetHeight / 2;
       layers.forEach(Ly => {
         Ly.labs[i].style.left = lx.toFixed(0) + 'px';
         Ly.labs[i].style.top = ly.toFixed(0) + 'px';
       });
-      const ex = lx > ix ? lx - 14 : lx + aw + 14, ey = ly + 10;
+      const gap = mobile ? 8 : 14;
+      const ex = onLeft ? lx + aw + gap : lx - gap;
+      const startY = mobile ? ey - Math.min(16, h * .025) : iy;
+      const startX = mobile ? spineX(startY) : ix;
       const R = rnd(31 + i * 13);
-      let px = -(ey - iy), py = ex - ix;
+      let px = -(ey - startY), py = ex - startX;
       const L = Math.hypot(px, py) || 1;
       px /= L;
       py /= L;
-      const ph = R() * 6, amp = 8 + R() * 14, pts = [];
+      const ph = R() * 6, amp = (8 + R() * 14) * (mobile ? .4 : 1), pts = [];
       for (let k = 0; k <= 48; k++) {
         const t = k / 48;
         const wv = Math.sin(t * Math.PI) * (Math.sin(t * 9 + ph) * amp * .35 + (R() - .5) * 4);
-        pts.push([ix + (ex - ix) * t + px * wv, iy + (ey - iy) * t + py * wv]);
+        pts.push([startX + (ex - startX) * t + px * wv, startY + (ey - startY) * t + py * wv]);
       }
       g += '<path class="s" d="M' + coordinates(pts) + '" pathLength="1" stroke-width="' + (2 - (i % 3) * .45) + '"/>';
-      for (let b = 6; b < pts.length - 4; b += 6) {
-        const q = pts[b], an = Math.atan2(pts[b + 1][1] - q[1], pts[b + 1][0] - q[0]) + (R() < .5 ? -1 : 1) * (.5 + R() * .45), bl = 8 + R() * 24;
+      const twigStep = mobile ? 16 : 6;
+      for (let b = twigStep; b < pts.length - 4; b += twigStep) {
+        const q = pts[b], an = Math.atan2(pts[b + 1][1] - q[1], pts[b + 1][0] - q[0]) + (R() < .5 ? -1 : 1) * (.5 + R() * .45), bl = mobile ? 4 + R() * 7 : 8 + R() * 24;
         g += '<path class="b" data-i="' + i + '" data-t="' + (b / 48).toFixed(3) + '" d="M' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ' l' + (Math.cos(an) * bl).toFixed(1) + ' ' + (Math.sin(an) * bl).toFixed(1) + '" pathLength="1" stroke-width=".8"/>';
       }
       g += '<circle class="e" cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r="0"/>';
@@ -543,7 +546,7 @@
       const a = ink.labs[i], title = a.querySelector('.t');
       return [rr.left - left - title.offsetLeft - a.offsetLeft, rr.top - listTop - title.offsetTop - a.offsetTop];
     });
-    return { ix, iy, radius: Math.hypot(Math.max(ix, w - ix), Math.max(iy, h - iy)), h, moves };
+    return { ix, iy, radius: Math.hypot(Math.max(ix, w - ix), Math.max(iy, h - iy)), h, moves, mobile };
   }
 
   function SD(path, value) {
@@ -557,6 +560,8 @@
     const r = strike.getBoundingClientRect();
     scene ??= build();
     const sp = seg(-r.top, 0, Math.max(1, r.height - scene.h));
+    if (sp === lastProgress) return;
+    lastProgress = sp;
     const g = seg(sp, .7, .88);
     const e = 1 - Math.pow(1 - g, 4);
     const circle = radius => 'circle(' + radius.toFixed(1) + 'px at ' + scene.ix.toFixed(1) + 'px ' + scene.iy.toFixed(1) + 'px)';
@@ -574,8 +579,8 @@
     const m = seg(sp, .86, .985), me = 1 - Math.pow(1 - m, 3);
     const done = sp >= .99;
     layers.forEach(Ly => {
-      SD(Ly.drop, seg(sp, 0, .08) * (1 - me));
-      Ly.impact.setAttribute('r', sp >= .08 ? 5 * (1 - me) : 0);
+      SD(Ly.drop, seg(sp, 0, scene.mobile ? .24 : .08) * (1 - me));
+      Ly.impact.setAttribute('r', !scene.mobile && sp >= .08 ? 5 * (1 - me) : 0);
       Ly.strands.forEach((path, i) => {
         SD(path, growth[i] * (1 - me));
         Ly.ends[i].setAttribute('r', growth[i] >= 1 && me < .2 ? 3 : 0);
@@ -585,7 +590,7 @@
       Ly.labs.forEach((lab, i) => {
         const [dx, dy] = scene.moves[i];
         lab.style.transform = m ? 'translate3d(' + (dx * me).toFixed(1) + 'px,' + (dy * me).toFixed(1) + 'px,0)' : '';
-        lab.querySelectorAll('.c, .n').forEach(piece => { piece.style.opacity = m ? Math.max(0, 1 - m * 2.2).toFixed(2) : ''; });
+        lab.querySelector('.n').style.opacity = m ? Math.max(0, 1 - m * 2.2).toFixed(2) : '';
       });
       Ly.box.style.opacity = done ? '0' : '1';
     });
@@ -599,6 +604,7 @@
 
   function invalidate() {
     scene = null;
+    lastProgress = -1;
     schedule();
   }
 

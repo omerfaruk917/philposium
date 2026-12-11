@@ -8,6 +8,7 @@
 
   const canvas = document.querySelector('.pointer-fluid');
   if (!canvas) return;
+  const touchScreen = matchMedia('(pointer: coarse)');
 
   const shaders = {
     vertex: `
@@ -367,7 +368,8 @@
     function resize() {
       const width = Math.max(1, canvas.clientWidth);
       const height = Math.max(1, canvas.clientHeight);
-      const scale = Math.min(1, 1600 / Math.max(width, height));
+      const mobile = touchScreen.matches;
+      const scale = Math.min(mobile ? .75 : 1, 1600 / Math.max(width, height));
       const size = [Math.round(width * scale), Math.round(height * scale)];
       const key = size.join('x');
       if (key === sizeKey) return;
@@ -381,11 +383,12 @@
       const oldTargets = targets.splice(0);
       const oldVelocity = velocity?.read;
       const oldDye = dye?.read;
-      velocity = pair(dimensions(80), true);
-      dye = pair(dimensions(256), true);
-      divergence = target(...dimensions(80));
-      pressure = pair(dimensions(80), false);
-      bloom = [64, 32, 16, 8, 4].map(resolution => target(...dimensions(resolution), true));
+      const simulation = dimensions(mobile ? 56 : 80);
+      velocity = pair(simulation, true);
+      dye = pair(dimensions(mobile ? 160 : 256), true);
+      divergence = target(...simulation);
+      pressure = pair(simulation, false);
+      bloom = (mobile ? [48, 24, 12] : [64, 32, 16, 8, 4]).map(resolution => target(...dimensions(resolution), true));
       // Mobile browser chrome changes the viewport during scrolling.
       // Resample the current flow before releasing its textures.
       gl.disable(gl.BLEND);
@@ -441,7 +444,8 @@
       pass('divergence', divergence, { texelSize }, { uVelocity: velocity.read });
       pass('fade', pressure.write, { value: .8 }, { uTexture: pressure.read });
       pressure.swap();
-      for (let iteration = 0; iteration < 12; iteration++) {
+      const pressureIterations = touchScreen.matches ? 7 : 12;
+      for (let iteration = 0; iteration < pressureIterations; iteration++) {
         pass('pressure', pressure.write, { texelSize }, { uPressure: pressure.read, uDivergence: divergence });
         pressure.swap();
       }
@@ -501,6 +505,10 @@
   let scheduled = 0;
   let lastFrame = 0;
   let activeUntil = 0;
+  let lastTouch;
+  let touchBounds;
+  let scrollY = window.scrollY;
+  let resizeFrame = 0;
 
   function stop() {
     cancelAnimationFrame(scheduled);
@@ -508,6 +516,7 @@
     lastFrame = 0;
     samples.length = 0;
     pointers.clear();
+    lastTouch = undefined;
     fallback?.cancel();
     canvas.style.removeProperty('background-image');
     fluid?.clear();
@@ -527,22 +536,22 @@
     scheduled = requestAnimationFrame(tick);
   }
 
-  function move(id, clientX, clientY, force, begin = false) {
+  function inject(clientX, clientY, dx, dy, force, touch) {
     if (motion.matches || document.hidden) return;
-    const bounds = canvas.getBoundingClientRect();
+    const bounds = touch && touchBounds ? touchBounds : canvas.getBoundingClientRect();
     if (!bounds.width || !bounds.height) return;
-    const previous = pointers.get(id);
-    pointers.set(id, [clientX, clientY]);
-    const dx = previous && !begin ? clientX - previous[0] : 0;
-    const dy = previous && !begin ? clientY - previous[1] : 0;
-    if (!dx && !dy && !begin) return;
+    if (touch) touchBounds = bounds;
 
     if (!initialized) {
       initialized = true;
       try { fluid = initialize(); } catch { fluid = null; }
     }
     const time = performance.now();
-    const color = palette[Math.floor(time / 230) % palette.length];
+    const phase = time / 230;
+    const index = Math.floor(phase) % palette.length;
+    const color = touch ? palette[index].map((value, channel) =>
+      value + (palette[(index + 1) % palette.length][channel] - value) * (phase % 1)
+    ) : palette[index];
     const x = (clientX - bounds.left) / bounds.width;
     const y = (clientY - bounds.top) / bounds.height;
 
@@ -556,8 +565,8 @@
 
     const limit = value => Math.max(-340, Math.min(340, value));
     // Bridge sparse touch events without increasing the total injected force.
-    const steps = String(id).startsWith('touch-')
-      ? Math.min(8, Math.max(1, Math.ceil(Math.hypot(dx, dy) / 18)))
+    const steps = touch
+      ? Math.min(3, Math.max(1, Math.ceil(Math.hypot(dx, dy) / 20)))
       : 1;
     for (let step = 1; step <= steps; step++) {
       const remaining = 1 - step / steps;
@@ -569,9 +578,19 @@
         color: color.map(channel => channel * .27 / steps),
       });
     }
-    if (samples.length > 32) samples.splice(0, samples.length - 32);
+    const sampleLimit = touchScreen.matches ? 4 : 32;
+    if (samples.length > sampleLimit) samples.splice(0, samples.length - sampleLimit);
     activeUntil = time + 2700;
     if (!scheduled) scheduled = requestAnimationFrame(tick);
+  }
+
+  function move(id, clientX, clientY, force, begin = false, touch = false) {
+    if (motion.matches || document.hidden) return;
+    const previous = pointers.get(id);
+    pointers.set(id, [clientX, clientY]);
+    const dx = previous && !begin ? clientX - previous[0] : 0;
+    const dy = previous && !begin ? clientY - previous[1] : 0;
+    if (dx || dy || begin) inject(clientX, clientY, dx, dy, force, touch);
   }
 
   window.addEventListener('pointermove', event => {
@@ -585,12 +604,31 @@
       for (const touch of event.changedTouches) {
         const id = 'touch-' + touch.identifier;
         if (type === 'touchend' || type === 'touchcancel') pointers.delete(id);
-        else move(id, touch.clientX, touch.clientY, 8, type === 'touchstart');
+        else {
+          lastTouch = { x: touch.clientX, y: touch.clientY, time: performance.now() };
+          move(id, touch.clientX, touch.clientY, 8, type === 'touchstart', true);
+        }
       }
     }, { passive: true });
   }
+  window.addEventListener('scroll', () => {
+    const delta = window.scrollY - scrollY;
+    scrollY = window.scrollY;
+    if (!touchScreen.matches || !lastTouch || Math.abs(delta) < 1) return;
+    const elapsed = performance.now() - lastTouch.time;
+    if (elapsed < 40 || elapsed > 1100) return;
+    const dy = -Math.max(-36, Math.min(36, delta)) * (1 - elapsed / 1100);
+    const height = window.visualViewport?.height ?? window.innerHeight;
+    lastTouch.y = Math.max(height * .18, Math.min(height * .82, lastTouch.y + dy * .35));
+    inject(lastTouch.x, lastTouch.y, 0, dy, 3, true);
+  }, { passive: true });
   window.addEventListener('resize', () => {
-    try { fluid?.resize(); } catch { fluid = null; stop(); }
+    touchBounds = undefined;
+    if (resizeFrame || !fluid) return;
+    resizeFrame = requestAnimationFrame(() => {
+      resizeFrame = 0;
+      try { fluid?.resize(); } catch { fluid = null; stop(); }
+    });
   }, { passive: true });
   motion.addEventListener('change', stop);
   document.addEventListener('visibilitychange', stop);

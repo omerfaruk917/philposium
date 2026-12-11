@@ -15,7 +15,7 @@ const routes = {
   team: ['hakkinda/takim.html', 'en/about/team.html', 'Takım', 'Team'],
   call: ['2027-bildiri-cagrisi.html', 'en/2027-call-for-papers.html', '2027 Bildiri Çağrısı', '2027 Call for Papers'],
   gallery: ['galeri.html', 'en/gallery.html', 'Philposium Galerisi', 'Philposium Gallery'],
-  blog: ['blog.html', 'en/blog.html', 'Seçmeler', 'Selections'],
+  blog: ['blog.html', 'en/blog.html', 'Seçkiler', 'Selections'],
   resources: ['arsiv/kaynaklar.html', 'en/archive/resources.html', 'Kaynaklar', 'Resources'],
   guide: ['arsiv/akademik-yazim-kilavuzu.html', 'en/archive/academic-writing-guide.html', 'Akademik Yazım Kılavuzu', 'Academic Writing Guide'],
   archive: ['arsiv.html', 'en/archive.html', 'Arşiv', 'Archive'],
@@ -34,9 +34,9 @@ const descriptions = {
   blog: ['Ufuk Felsefe Dergisi’nden seçilmiş felsefe yazıları, çeviriler ve söyleşiler. Yazar bilgileri ve özgün metinlere bağlantılar.', 'Selected philosophy essays, translations and interviews from Ufuk Felsefe Dergisi, with author credits and links to the original Turkish texts.'],
   resources: ['Philposium kaynakları: Türkçe ve İngilizce bildiri çağrıları, akademik yazım kılavuzu ve galeri bağlantıları.', 'Philposium resources: Turkish and English calls for papers, the academic writing guide and gallery links.'],
   guide: ['Akademik yazım kılavuzu: konu ve problem seçimi, argüman, kaynak kullanımı, atıf, etik ve akademik metin kontrol listesi.', 'Academic writing guide covering research questions, arguments, sources, citation, ethics and a checklist for scholarly texts.'],
-  archive: ['Philposium arşivi: akademik kaynaklar, bildiri çağrıları ve Ufuk Felsefe Dergisi’nden seçmeler.', 'The Philposium archive: academic resources, calls for papers and selections from Ufuk Felsefe Dergisi.'],
+  archive: ['Philposium arşivi: akademik kaynaklar, bildiri çağrıları ve Ufuk Felsefe Dergisi’nden seçkiler.', 'The Philposium archive: academic resources, calls for papers and selections from Ufuk Felsefe Dergisi.'],
   contact: ['Philposium ile iletişime geçin. Sorularınızı iletişim formundan veya support@philposium.com adresinden iletin.', 'Contact Philposium using the contact form or support@philposium.com for questions about the symposium.'],
-  map: ['Philposium site haritası: bildiri çağrısı, ekip, galeri, seçmeler, arşiv, kaynaklar ve iletişim sayfaları.', 'Find Philposium pages: call for papers, team, gallery, selections, archive, resources and contact.'],
+  map: ['Philposium site haritası: bildiri çağrısı, ekip, galeri, seçkiler, arşiv, kaynaklar ve iletişim sayfaları.', 'Find Philposium pages: call for papers, team, gallery, selections, archive, resources and contact.'],
 };
 
 const symbols = {
@@ -185,14 +185,14 @@ function render(page, lang) {
         </div></div></section>
       </div></div></section>
       <section id="medya" class="gallery layout" aria-labelledby="gallery-title"><header class="section-head section-head--link"><h2 id="gallery-title">${label('gallery')}</h2>${roundLink(url('gallery'),T('Galeriye git','Open gallery'))}</header>${gallery}</section>
-      <section id="arsiv" class="home-blog layout"><header class="section-head section-head--link"><h2>${label('blog')}</h2>${roundLink(url('blog'),T('Tüm yazılar','All articles'))}</header>${selectionList(selections.slice(0, 3))}</section>
+      <section id="arsiv" class="home-blog layout"><header class="section-head section-head--link"><h2>${label('blog')}</h2>${roundLink(url('blog'),T('Tüm yazılar','All articles'))}</header>${selectionList(selections.slice(0, 4))}</section>
       <section id="iletisim" class="home-contact layout"><div><h2>${label('contact')}</h2>${roundLink(url('contact'),T('İletişim formu','Contact form'))}${contactChannels}${contactLinks}</div>${newsletter}</section>`;
   } else if (page === 'about') {
     content = `<div class="page about-surface layout"><div>${heading(label(page))}
       <div class="prose"><p>${intro}</p><p>${T('Sempozyum, lisans öğrencilerini araştırmalarını sunmak ve birbirlerinin çalışmalarını tartışmak üzere bir araya getirir.', 'The symposium brings undergraduate students together to present their research and discuss one another’s work.')}</p>
       <nav class="related-links" aria-label="${T('Bizi Tanıyın bağlantıları','About Us links')}">${link('team')}${link('call')}${link('contact')}</nav></div></div></div>`;
   } else if (page === 'team') {
-    content = renderTeam({ T, label, url, icon, asset, roundLink, escape, lang, portrait: philGallery[0] });
+    content = renderTeam({ T, label, url, asset, roundLink, escape });
   } else if (page === 'call') {
     content = renderCall(T, label(page), roundLink, newsletter, renderResources());
   } else if (page === 'gallery') {
@@ -200,7 +200,7 @@ function render(page, lang) {
   } else if (page === 'blog') {
     content = `<div class="page layout">${heading(label(page),selectionIntro)}
       ${selectionList(selections)}
-      <nav class="related-links" aria-label="${T('Seçmeler bağlantıları','Selections links')}">${link('archive')}<a href="${ufuk}" hreflang="tr">Ufuk Felsefe Dergisi</a></nav></div>`;
+      <nav class="related-links" aria-label="${T('Seçkiler bağlantıları','Selections links')}">${link('archive')}<a href="${ufuk}" hreflang="tr">Ufuk Felsefe Dergisi</a></nav></div>`;
   } else if (page === 'archive') {
     content = `<div class="page layout">${heading(label(page))}<section class="prose">
       <h2>Ufuk Felsefe Dergisi</h2><nav class="related-links" aria-label="${T('Arşiv bağlantıları','Archive links')}">
@@ -371,7 +371,7 @@ for (const root of ['.', 'dist']) {
 // Keep bookmarks to the former sample articles pointed at their replacement.
 for (const folder of ['blog', 'en/blog']) {
   for (const slug of ['duran-saat', 'kusur-ve-sonuc', 'bir-imge-neye-taniklik-eder']) {
-    const title = folder === 'blog' ? 'Seçmeler' : 'Selections';
+    const title = routes.blog[folder === 'blog' ? 2 : 3];
     const lang = folder === 'blog' ? 'tr' : 'en';
     const html = `<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../blog.html"><link rel="canonical" href="${canonicalUrl(routes.blog[lang === 'en' ? 1 : 0])}"><title>${title} · Philposium</title><a href="../blog.html">${title}</a></html>
 `;

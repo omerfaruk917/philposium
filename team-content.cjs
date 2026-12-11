@@ -1,85 +1,93 @@
 // Staff pass markup and ink scene adapted from https://seifrinat.com/.
-function renderTeam({ T, label, url, icon, asset, roundLink, escape, lang, portrait }) {
-  const organisers = T('Düzenleme ekibi', 'Organising team');
-  const designer = 'Ömer Faruk Gülsarı';
-  const contributions = [
-    ['programme', T('Program', 'Programme'), organisers, T('Sempozyumun oturumlarını ve sunum takvimini planlar.', 'Plans the symposium sessions and presentation schedule.')],
-    ['papers', T('Bildiri süreci', 'Paper submissions'), organisers, T('Bildiri çağrısını ve başvuru sürecini yürütür, değerlendirme takvimini koordine eder.', 'Coordinates the call for papers, submissions and the review schedule.')],
-    ['communications', T('Etkinlik iletişimi', 'Event communications'), organisers, T('Katılımcılarla iletişimi, etkinlik duyurularını ve bilgilendirmeleri yürütür.', 'Handles participant correspondence, announcements and event updates.')],
-    ['web', T('Web tasarımı', 'Website design'), designer, T('Philposium’un web sitesini tasarladı ve geliştirdi.', 'Designed and developed the Philposium website.'), asset('credits.txt')],
+function renderTeam({ T, label, url, asset, roundLink, escape }) {
+  const academicCommittee = T('Akademik Komite', 'Academic Committee');
+  const nameOrder = new Intl.Collator('tr');
+  const teamMembers = [
+    ['mete', 'Abdurrahman Mete', 'dscf2574'],
+    ['rana', 'Rana Kahraman', 'dscf2303'],
+    ['kubra', 'Hatice Kübra Çakır', 'dscf2594'],
+    ['omer', 'Ömer Faruk Gülsarı', 'dscf2312', T('Web tasarımı', 'Web design')],
+    ['ipek', 'İpek Alarçin', 'ipek-3'],
+    ['ruveyda', 'Ru’veyda T.', 'dscf2484'],
+    ['nour', 'Nour Hasanato', 'dscf2385'],
+    ['eylul', 'Eylül Sude Can', 'dscf2319'],
+    ['perihan', 'Perihan Tüfekçi', 'dscf2213'],
+    ['ali', 'Ali Bera', 'dscf2191-edit'],
+    ['fazilet', 'Fazilet Ceren Efendioğlu', 'dscf2175'],
+    ['muhammed', 'Muhammed Selvi', 'dscf2138'],
+    ['ikbal', 'Muhammed İkbal İnce', 'dscf2112-edit-edit'],
+    ['yusuf', 'Yusuf El-Salihi', 'dscf2091'],
+    ['azra', 'Azra Bostancı', 'dscf2061-edit'],
+    ['gozde', 'Gözde Altay', 'dscf2053-edit'],
+    ['cagla', 'Çağla Dede', 'dscf2038-edit'],
+    ['sena', 'Sena Yıldırım', 'dscf2034'],
   ];
-  const exampleRoles = [
-    ['programme', 'Program Koordinatörü', 'Programme Coordinator'],
-    ['programme', 'Oturum Moderatörü', 'Session Moderator'],
-    ['programme', 'Konuşmacı Sorumlusu', 'Speaker Liaison'],
-    ['programme', 'Etkinlik Akışı Sorumlusu', 'Event Logistics Coordinator'],
-    ['papers', 'Bildiri Koordinatörü', 'Submissions Coordinator'],
-    ['papers', 'Başvuru Takip Sorumlusu', 'Applications Assistant'],
-    ['papers', 'Değerlendirme İrtibatı', 'Review Liaison'],
-    ['papers', 'Bildiri Editörü', 'Proceedings Editor'],
-    ['communications', 'İletişim Koordinatörü', 'Communications Coordinator'],
-    ['communications', 'Sosyal Medya Sorumlusu', 'Social Media Coordinator'],
-    ['communications', 'Katılımcı İrtibatı', 'Participant Liaison'],
-    ['communications', 'Görsel İletişim Sorumlusu', 'Visual Communications Coordinator'],
-    ['web', 'Ön Yüz Geliştiricisi', 'Frontend Developer'],
-    ['web', 'Web İçerik Editörü', 'Web Content Editor'],
-  ];
+  teamMembers.sort(([, first], [, second]) => nameOrder.compare(first, second));
   const profiles = [
-    {
-      name: organisers,
-      role: T('Öğrenci ekibi', 'Student team'),
-      photo: portrait,
-      areas: ['programme', 'papers', 'communications'],
-      facts: [
-        [T('Kurum', 'Institution'), T('Marmara Üniversitesi', 'Marmara University')],
-        [T('Bölüm', 'Department'), T('Felsefe', 'Philosophy')],
-        [T('Görev', 'Role'), T('Program, bildiriler ve etkinlik iletişimi', 'Programme, submissions and event communications')],
-      ],
-    },
-    {
-      name: designer,
-      role: T('Web tasarımı ve geliştirme', 'Website design and development'),
-      photo: portrait,
-      areas: ['web'],
-      facts: [
-        [T('Proje', 'Project'), 'Philposium ’27'],
-        [T('Alan', 'Focus'), T('Felsefi mühendislik', 'Philosophical engineering')],
-      ],
-    },
-    ...exampleRoles.map(([area, tr, en], index) => ({
-      name: T('Örnek üye', 'Sample member') + ' ' + String(index + 1).padStart(2, '0'),
-      role: T(tr, en),
-      photo: portrait,
-      areas: [area],
-      facts: [[T('Katkı', 'Contribution'), contributions.find(([key]) => key === area)[1]]],
-    })),
-  ].map((profile, index) => ({ ...profile, number: String(index + 1).padStart(4, '0') }));
+    ['nurdane', 'Nurdane Şimşek Knoll', 'dscf2541', academicCommittee],
+    ['cagdas', 'Çağdaş Karataş', 'dscf2294', academicCommittee],
+    ['bengisu', 'Bengisu Mete Satır', 'dscf2545', academicCommittee],
+    ...teamMembers,
+  ].map(([key, name, photo, role], index) => ({
+    key, name, role, photo: asset(`assets/team/${photo}`),
+    number: String(index + 1).padStart(4, '0'),
+  }));
+  const peopleByKey = new Map(profiles.map(profile => [profile.key, profile]));
+  const contributions = [
+    ['coordination', T('Genel Koordinasyon', 'General Coordination'), ['sena', 'azra', 'nour', 'ipek']],
+    ['research', T('Akademik Araştırma', 'Academic Research'), ['ikbal', 'rana']],
+    ['review', T('Akademik Değerlendirme ve Yayınlar', 'Academic Review & Publications'), ['yusuf', 'muhammed']],
+    ['participants', T('Katılımcı İlişkileri', 'Participant Relations'), ['gozde', 'nour']],
+    ['programme', T('Program ve Oturumlar', 'Programme & Sessions'), ['cagla', 'fazilet']],
+    ['institutional', T('Kurumsal İlişkiler ve Sponsorluk', 'Institutional Relations & Sponsorship'), ['azra', 'yusuf', 'muhammed']],
+    ['finance', T('Finans ve Kaynaklar', 'Finance & Resources'), ['azra', 'ali']],
+    ['design', T('Görsel Kimlik ve Tasarım', 'Visual Identity & Design'), ['sena', 'omer']],
+    ['media', T('Medya ve İletişim', 'Media & Communications'), ['muhammed', 'mete', 'kubra']],
+    ['digital', T('Dijital Altyapı', 'Digital Infrastructure'), ['ali', 'omer']],
+    ['technical', T('Teknik Operasyonlar', 'Technical Operations'), ['ali', 'muhammed']],
+    ['documentation', T('Görsel Belgeleme', 'Visual Documentation'), ['gozde', 'ruveyda']],
+    ['academic', academicCommittee, ['nurdane', 'bengisu', 'cagdas']],
+  ];
 
-  const cards = profiles.map(({ name, role, photo, facts, number }, index) => {
+  function contributionRow([area, title, keys], index) {
+    const people = keys.map(key => peopleByKey.get(key));
+    return `<li class="team-contribution">
+      <span class="team-contribution__index mk" aria-hidden="true">[${String(index + 1).padStart(2, '0')}]</span>
+      <h3 class="team-contribution__label"><button type="button" aria-expanded="false" aria-controls="team-people-${area}">${escape(title)}</button></h3>
+      <p class="team-contribution__person">${people.map(({ name }) => escape(name)).join(', ')}</p>
+      <ul class="team-members" id="team-people-${area}" role="list" hidden>
+        ${people.map(({ name, photo, number }) => `<li><a class="team-member" href="#ekip-karti-${number}">
+          <img src="${escape(photo)}-thumb.webp" width="46" height="57" alt="" loading="lazy" decoding="async">
+          <strong>${escape(name)}</strong>
+        </a></li>`).join('\n')}
+      </ul>
+    </li>`;
+  }
+
+  const cards = profiles.map(({ name, role, photo, number }, index) => {
     const stampPath = 'pass-stamp-' + number;
     return `<figure class="op pass" id="ekip-karti-${number}" aria-labelledby="pass-name-${number}" tabindex="-1" data-team-pass>
       <span class="pass-strap" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="48.6" y1="100" x2="34" y2="0"/><line x1="51.4" y1="100" x2="66" y2="0"/></svg></span>
       <div class="pass-card">
         <span class="pass-slot" aria-hidden="true"></span>
         <div class="pass-top mk"><span>PHILPOSIUM ’27 · ${T('EKİP KARTI', 'STAFF PASS')}</span><span>№ ${number}</span></div>
-        <div class="op-v" data-label="${T('ONAYLI', 'APPROVED')}">
-          <img class="op-photo" src="${asset(escape(photo.src))}" alt="${escape(photo.title[lang])}"${index ? ' loading="lazy"' : ''} draggable="false">
+        <div class="op-v" data-label="APPROVED">
+          <img class="op-photo" src="${escape(photo)}.webp" srcset="${escape(photo)}-480.webp 480w, ${escape(photo)}.webp 960w"
+            sizes="(min-width: 960px) 450px, (max-width: 545px) calc(100vw - 68px), 480px"
+            width="960" height="960" alt="" decoding="async"${index > 1 ? ' loading="lazy"' : ''} draggable="false">
           <canvas class="op-ht" aria-hidden="true"></canvas>
           <button class="pass-photo-control" type="button" aria-label="${T('Portre mürekkebini aç veya geri getir', 'Reveal or restore the portrait ink')}" aria-pressed="false" hidden></button>
         </div>
-        <div class="pass-f mk">
-          <h2 class="pass-n"><span class="pn-n" id="pass-name-${number}">${escape(name)}</span><span class="pn-r">${escape(role)}</span></h2>
-          ${facts.map(([key, value]) => `<b>${escape(key)}</b><span>${escape(value)}</span>`).join('')}
-        </div>
+        <h2 class="pass-n"><span class="pn-n" id="pass-name-${number}">${escape(name)}</span>${role ? `<span class="pn-r">${escape(role)}</span>` : ''}</h2>
         <div class="pass-bottom">
           <div class="pass-hint mk" aria-hidden="true" hidden>
-            <span class="ph-a">${T('◍ Portrede gezdirin · Termokromik mürekkep', '◍ Rub the photo · Heat-sensitive ink')}</span>
-            <span class="ph-b">${T('✳ Basılı tutun · Etiket basın', '✳ Click and hold · Print a label')}</span>
-            <span class="ph-touch">${T('◍ Portreyi sürükleyin veya dokunup mühürleyin', '◍ Rub the photo or tap to stamp')}</span>
+            <span class="ph-a">${T('◍ Portrede gezdirin', '◍ Rub the portrait')}</span>
+            <span class="ph-b">${T('✳ Mühür için basılı tutun', '✳ Hold to stamp')}</span>
+            <span class="ph-touch">${T('✳ Mühür için dokunun', '✳ Tap to stamp')}</span>
           </div>
           <div class="pass-bc"><svg class="bc" data-bc="PH-${number}" preserveAspectRatio="none" aria-hidden="true"></svg></div>
         </div>
-        <div class="pass-stamp" aria-hidden="true"><svg viewBox="0 0 140 140"><defs><path id="${stampPath}" d="M70 70 m-53 0 a53 53 0 1 1 106 0 a53 53 0 1 1 -106 0"/></defs><g><circle cx="70" cy="70" r="67" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="70" cy="70" r="44" fill="none" stroke="currentColor" stroke-width="1.6"/><text class="pass-ring"><textPath href="#${stampPath}" textLength="328" lengthAdjust="spacingAndGlyphs">PHILPOSIUM ’27 · ${T('MARMARA · EKİP KARTI', 'MARMARA · STAFF PASS')} · </textPath></text><text x="70" y="68" text-anchor="middle" class="pass-seal-title">PHILPOSIUM</text><text x="70" y="85" text-anchor="middle" class="pass-seal-status">${T('ONAYLI', 'APPROVED')}</text></g></svg></div>
+        <div class="pass-stamp" aria-hidden="true"><svg viewBox="0 0 140 140"><defs><path id="${stampPath}" d="M70 70 m-53 0 a53 53 0 1 1 106 0 a53 53 0 1 1 -106 0"/></defs><g><circle cx="70" cy="70" r="67" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="70" cy="70" r="44" fill="none" stroke="currentColor" stroke-width="1.6"/><text class="pass-ring"><textPath href="#${stampPath}" textLength="328" lengthAdjust="spacingAndGlyphs">PHILPOSIUM ’27 · MARMARA · STAFF PASS · </textPath></text><text x="70" y="68" text-anchor="middle" class="pass-seal-title">PHILPOSIUM</text><text x="70" y="85" text-anchor="middle" class="pass-seal-status">APPROVED</text></g></svg></div>
       </div>
     </figure>`;
   }).join('\n');
@@ -126,21 +134,7 @@ function renderTeam({ T, label, url, icon, asset, roundLink, escape, lang, portr
         <div class="layout team-contributions__inner">
           <h2 id="katki-baslik">${T('Katkılar', 'Contributions')}</h2>
           <ol class="team-contributions__list" role="list">
-            ${contributions.map(([area, title, person, description, source], index) => `<li class="team-contribution">
-              <span class="team-contribution__index mk" aria-hidden="true">[${String(index + 1).padStart(2, '0')}]</span>
-              <h3 class="team-contribution__label"><button type="button" aria-expanded="false" aria-controls="team-people-${area}">${escape(title)}</button></h3>
-              <div class="team-contribution__detail">
-                <p class="team-contribution__person">${escape(person)}</p>
-                <p>${escape(description)}</p>${source ? `
-                <a href="${escape(source)}">${T('Site künyesi', 'Website credits')}${icon('diag')}</a>` : ''}
-              </div>
-              <ul class="team-members" id="team-people-${area}" role="list" hidden>
-                ${profiles.filter(profile => profile.areas.includes(area)).map(({ name, role, photo, number }) => `<li><a class="team-member" href="#ekip-karti-${number}">
-                  <img src="${asset(escape(photo.thumb || photo.src))}" width="46" height="57" alt="" loading="lazy">
-                  <span><strong>${escape(name)}</strong><small>${escape(role)}</small></span>
-                </a></li>`).join('\n')}
-              </ul>
-            </li>`).join('\n')}
+            ${contributions.map(contributionRow).join('\n')}
           </ol>
         </div>
       </div>
