@@ -10,7 +10,7 @@
     seed = (seed * 16807) % 2147483647;
     return seed / 2147483647;
   };
-  const labelMarks = ['kiwi', 'm-sel', 'm-awd', 'm-rs', 'm-typ', 'm-brd', 'm-gen', 'm-3d', 'm-ill', 'approved'];
+  const labelMarks = [...Array(6).fill('kiwi'), 'm-sel', 'm-ill', 'm-3d', 'approved'];
   const swings = new WeakMap();
   const nearbyPasses = new Set();
 
@@ -85,8 +85,12 @@
     if (!printContext || !hx) return;
     const HN = 64;
     const N = hover.matches ? 420 : 240;
+    const inkLifetime = 12000;
+    const inkHalfLife = 2700;
     hc.width = hc.height = HN;
-    let NH = N, warm = 0, lastP = null, lastFrame = 0, frameId = 0;
+    let NH = N, inkUntil = 0, lastP = null, lastFrame = 0, frameId = 0;
+    let fullInk = false;
+    let bloom = null;
     const colors = getComputedStyle(pass);
     const rgb = property => colors.getPropertyValue(property).trim().match(/[\da-f]{2}/gi).map(pair => parseInt(pair, 16));
     const P = rgb('--pass-paper'), I = rgb('--pass-ink');
@@ -101,6 +105,10 @@
     function draw() {
       ctx.globalCompositeOperation = 'copy';
       ctx.drawImage(print, 0, 0);
+      if (!fullInk) {
+        ctx.globalCompositeOperation = 'destination-in';
+        ctx.drawImage(hc, 0, 0, N, NH);
+      }
       ctx.globalCompositeOperation = 'source-over';
     }
 
@@ -136,9 +144,9 @@
       draw();
     }
 
-    /* Thermochromic ink from the staff pass: rub a heat mask into the print and let it set again. */
-    function blob(fx, fy, a) {
-      const r = HN * .22;
+    /* Ink is visible only where the moving brush or expanding touch spot reaches. */
+    function blob(fx, fy, a, radius = .22) {
+      const r = HN * radius;
       const g = hx.createRadialGradient(fx * HN, fy * HN, 0, fx * HN, fy * HN, r);
       g.addColorStop(0, 'rgba(0,0,0,' + a + ')');
       g.addColorStop(.55, 'rgba(0,0,0,' + (a * .55) + ')');
@@ -147,34 +155,43 @@
       hx.fillRect(fx * HN - r, fy * HN - r, r * 2, r * 2);
     }
 
-    function heat() {
+    function fadeInk(elapsed) {
       hx.globalCompositeOperation = 'destination-out';
-      hx.fillStyle = 'rgba(0,0,0,.028)';
+      hx.fillStyle = 'rgba(0,0,0,' + (1 - 2 ** (-elapsed / inkHalfLife)) + ')';
       hx.fillRect(0, 0, HN, HN);
       hx.globalCompositeOperation = 'source-over';
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.drawImage(hc, 0, 0, N, NH);
-      ctx.globalCompositeOperation = 'source-over';
     }
 
     function frame(t) {
-      if (t - lastFrame >= (hover.matches ? 40 : 80)) {
+      const elapsed = Math.max(0, t - lastFrame);
+      const interval = bloom || inkUntil - t > inkLifetime - 150 ? 24 : 80;
+      if (elapsed >= interval || t >= inkUntil) {
         lastFrame = t;
-        draw();
-        if (warm > 0) {
-          warm--;
-          heat();
-        } else {
+        if (t >= inkUntil) {
           hx.clearRect(0, 0, HN, HN);
+          bloom = null;
+          lastP = null;
+          draw();
           frameId = 0;
           return;
         }
+        fadeInk(elapsed);
+        if (bloom) {
+          const progress = seg(t - bloom.start, 0, 320);
+          const radius = .06 + .26 * (1 - (1 - progress) ** 2);
+          blob(bloom.x, bloom.y, .32, radius);
+          if (progress === 1) bloom = null;
+        }
+        draw();
       }
       frameId = requestAnimationFrame(frame);
     }
 
-    function warmAt(fx, fy) {
-      if (lastP) {
+    function warmAt(fx, fy, spread = false) {
+      const now = performance.now();
+      if (spread) {
+        bloom = { x: fx, y: fy, start: now };
+      } else if (lastP) {
         const dx = fx - lastP[0], dy = fy - lastP[1], d = Math.hypot(dx, dy);
         const n = Math.min(12, Math.ceil(d / .025));
         for (let i = 1; i <= n; i++) blob(lastP[0] + dx * i / n, lastP[1] + dy * i / n, .3);
@@ -182,8 +199,11 @@
         blob(fx, fy, .3);
       }
       lastP = [fx, fy];
-      warm = 90;
-      if (!frameId) frameId = requestAnimationFrame(frame);
+      inkUntil = now + inkLifetime;
+      if (!frameId) {
+        lastFrame = now;
+        frameId = requestAnimationFrame(frame);
+      }
     }
 
     let marks = [...labelMarks];
@@ -283,6 +303,7 @@
       box.setPointerCapture(event.pointerId);
       mouseX = event.clientX;
       mouseY = event.clientY;
+      warmAt(...at(mouseX, mouseY), true);
       stop();
       shoot();
       firing = setInterval(shoot, 95);
@@ -296,7 +317,7 @@
       const touch = event.touches[0];
       firstTouch = { x: touch.clientX, y: touch.clientY, time: Date.now() };
       lastP = null;
-      warmAt(...at(touch.clientX, touch.clientY));
+      warmAt(...at(touch.clientX, touch.clientY), true);
     }, { passive: true });
 
     box.addEventListener('touchmove', event => {
@@ -322,9 +343,14 @@
 
     button.addEventListener('click', event => {
       if (event.detail) return;
-      const revealed = box.classList.toggle('is-revealed');
-      button.setAttribute('aria-pressed', String(revealed));
-      if (revealed) stamp();
+      fullInk = !fullInk;
+      inkUntil = 0;
+      bloom = null;
+      lastP = null;
+      hx.clearRect(0, 0, HN, HN);
+      draw();
+      button.setAttribute('aria-pressed', String(fullInk));
+      if (fullInk) stamp();
     });
 
     fit();

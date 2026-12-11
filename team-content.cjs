@@ -76,14 +76,14 @@ function renderTeam({ T, label, url, asset, roundLink, escape }) {
             sizes="(min-width: 960px) 450px, (max-width: 545px) calc(100vw - 68px), 480px"
             width="960" height="960" alt="" decoding="async"${index > 1 ? ' loading="lazy"' : ''} draggable="false">
           <canvas class="op-ht" aria-hidden="true"></canvas>
-          <button class="pass-photo-control" type="button" aria-label="${T('Portre mürekkebini aç veya geri getir', 'Reveal or restore the portrait ink')}" aria-pressed="false" hidden></button>
+          <button class="pass-photo-control" type="button" aria-label="${T('Portreye mürekkep uygula', 'Ink the portrait')}" aria-pressed="false" hidden></button>
         </div>
         <h2 class="pass-n"><span class="pn-n" id="pass-name-${number}">${escape(name)}</span>${role ? `<span class="pn-r">${escape(role)}</span>` : ''}</h2>
         <div class="pass-bottom">
           <div class="pass-hint mk" aria-hidden="true" hidden>
-            <span class="ph-a">${T('◍ Portrede gezdirin', '◍ Rub the portrait')}</span>
+            <span class="ph-a">${T('◍ Mürekkep için portrede gezdirin', '◍ Move over the portrait to add ink')}</span>
             <span class="ph-b">${T('✳ Mühür için basılı tutun', '✳ Hold to stamp')}</span>
-            <span class="ph-touch">${T('✳ Mühür için dokunun', '✳ Tap to stamp')}</span>
+            <span class="ph-touch">${T('◍ Mürekkep için portreye dokunun', '◍ Tap the portrait to add ink')}</span>
           </div>
           <div class="pass-bc"><svg class="bc" data-bc="PH-${number}" preserveAspectRatio="none" aria-hidden="true"></svg></div>
         </div>
@@ -108,11 +108,6 @@ function renderTeam({ T, label, url, asset, roundLink, escape }) {
         <feDisplacementMap in="s" in2="w" scale="2.2"/>
       </filter>
       <symbol id="m-sel" viewBox="0 0 32 32"><path d="M16 4 C16.8 11.6 20.4 15.2 28 16 C20.4 16.8 16.8 20.4 16 28 C15.2 20.4 11.6 16.8 4 16 C11.6 15.2 15.2 11.6 16 4 Z"/></symbol>
-      <symbol id="m-awd" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M11 16.3 L14.6 19.8 L21.2 12.8"/></symbol>
-      <symbol id="m-rs" viewBox="0 0 32 32"><circle cx="12" cy="16" r="8"/><circle cx="20" cy="16" r="8"/></symbol>
-      <symbol id="m-typ" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M9.5 20.5 L13 11.5 L16.5 20.5 M10.9 17.2 H15.1"/><circle cx="20.6" cy="18.3" r="2.2"/><path d="M22.8 15.4 V20.5"/></symbol>
-      <symbol id="m-brd" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 9.5 L22.5 16 L16 22.5 L9.5 16 Z"/><circle cx="16" cy="16" r="1.4" fill="currentColor" stroke="none"/></symbol>
-      <symbol id="m-gen" viewBox="0 0 32 32"><path d="M11 4 H21 L28 11 V21 L21 28 H11 L4 21 V11 Z"/><path d="M10.5 20.5 L13.5 11.5 L16.5 20.5 M11.6 17.4 H15.4 M21 11.5 V20.5 M19.3 11.5 H22.7 M19.3 20.5 H22.7"/></symbol>
       <symbol id="m-3d" viewBox="0 0 32 32"><path d="M16 4 L26.4 10 V22 L16 28 L5.6 22 V10 Z M5.6 10 L16 16 L26.4 10 M16 16 V28"/></symbol>
       <symbol id="m-ill" viewBox="0 0 32 32"><path d="M16 4.2 C23.6 3.8 28.3 9.2 27.8 16.4 C27.3 23.8 22.2 28.2 15.6 27.8 C8.9 27.4 4.2 22.8 4.4 15.8 C4.6 9.2 9.2 4.6 16 4.2 Z"/><circle cx="12.2" cy="13.6" r="1.4" fill="currentColor" stroke="none"/><circle cx="19.8" cy="13.6" r="1.4" fill="currentColor" stroke="none"/><path d="M11.2 18.8 Q16 22.6 20.8 18.8"/></symbol>
     </svg>
