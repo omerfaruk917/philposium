@@ -3,7 +3,7 @@
  * The sphere, Hammer pan and inertia follow the original Pen.
  */
 const SphereApp = (orbit) => {
-  const MAX_POLAR_ROT_DEG = 3;
+  const MAX_POLAR_ROT_DEG = 19;
   const PAN_SENSITIVITY = 18;
 
   const DOM = {
@@ -12,9 +12,14 @@ const SphereApp = (orbit) => {
     controls: orbit.querySelector(".orbit__controls"),
     viewer: document.querySelector(".lightbox"),
   };
+  DOM.sphere.querySelectorAll("noscript").forEach(fallback => fallback.remove());
+  DOM.sphere.querySelectorAll("img[data-src]").forEach(image => {
+    image.src = image.dataset.src;
+    image.removeAttribute("data-src");
+  });
   const originals = [...DOM.sphere.querySelectorAll(".item")];
   const columns = 37;
-  const rows = 5;
+  const rows = 9;
   const turn = 360 / columns;
   let selected = 0;
   let hammer;
@@ -80,22 +85,36 @@ const SphereApp = (orbit) => {
   };
 
   const setupGestures = () => {
-    hammer = new Hammer(DOM.main, { touchAction: "pan-y" });
-    hammer.get("pan").set({ direction: Hammer.DIRECTION_ALL });
+    hammer = new Hammer(DOM.main, { touchAction: "pinch-zoom" });
+    hammer.get("pan").set({ direction: Hammer.DIRECTION_ALL, threshold: 6 });
+    DOM.main.style.removeProperty("touch-action");
+    let sensitivity;
+    let transferred;
 
-    hammer.on("panstart", () => {
+    hammer.on("panstart", ({ pointerType }) => {
       clearTimeout(tapTimer);
       state.cancelTap = true;
       stopInertia();
+      transferred = 0;
+      const radius = DOM.sphere.children[Math.floor(rows / 2)].offsetWidth * columns / (2 * Math.PI);
+      sensitivity = pointerType === "touch" ? radius * Math.PI / 180 || PAN_SENSITIVITY : PAN_SENSITIVITY;
       state.startRotation.x = state.rotation.x;
       state.startRotation.y = state.rotation.y;
     });
 
-    const pan = ({ deltaX, deltaY }) => {
-      const proposedX = state.startRotation.x - deltaY / PAN_SENSITIVITY;
+    const pan = ({ deltaX, deltaY, pointerType }) => {
+      const proposedX = state.startRotation.x - (deltaY + transferred) / sensitivity;
 
-      state.rotation.y = state.startRotation.y + deltaX / PAN_SENSITIVITY;
+      state.rotation.y = state.startRotation.y + deltaX / sensitivity;
       state.rotation.x = clamp(proposedX, -MAX_POLAR_ROT_DEG, MAX_POLAR_ROT_DEG);
+      // Pass only the remaining vertical drag to the page at either pole.
+      if (pointerType === "touch" && Math.abs(deltaY) > Math.abs(deltaX)) {
+        const overflow = (proposedX - state.rotation.x) * sensitivity;
+        if (Math.abs(overflow) > .01) {
+          window.scrollBy({ top: overflow, behavior: "instant" });
+          transferred += overflow;
+        }
+      }
 
       applyTransform();
     };
@@ -135,7 +154,10 @@ const SphereApp = (orbit) => {
         const index = position % originals.length;
         const item = position < originals.length ? originals[index] : originals[index].cloneNode(true);
         item.style.setProperty("--offset-x", column * 2 - columns);
-        item.style.setProperty("--offset-y", row * 2 - 4 + column % 2);
+        const latitude = row * 2 - (rows - 1) + column % 2;
+        item.style.setProperty("--offset-y", latitude);
+        // Circles of latitude narrow toward the poles.
+        item.style.setProperty("--latitude-scale", Math.cos((latitude - .5) * Math.PI / columns));
         if (position >= originals.length) {
           item.setAttribute("aria-hidden", "true");
           item.querySelector("a").tabIndex = -1;
@@ -148,9 +170,10 @@ const SphereApp = (orbit) => {
     setupGestures();
   }
 
-  function rotate(direction) {
+  function rotate(direction, vertical = 0) {
     stopInertia();
     state.rotation.y += direction * turn * 2;
+    state.rotation.x = clamp(state.rotation.x + vertical * turn, -MAX_POLAR_ROT_DEG, MAX_POLAR_ROT_DEG);
     applyTransform();
   }
 
@@ -185,7 +208,8 @@ const SphereApp = (orbit) => {
     stopInertia();
     const longitude = Number(tile.parentElement.style.getPropertyValue("--offset-x")) + .5;
     state.rotation.y = -longitude * turn / 2;
-    state.rotation.x = 0;
+    const latitude = Number(tile.parentElement.style.getPropertyValue("--offset-y")) - .5;
+    state.rotation.x = clamp(-latitude * turn / 2, -MAX_POLAR_ROT_DEG, MAX_POLAR_ROT_DEG);
     applyTransform();
   });
 
@@ -194,6 +218,11 @@ const SphereApp = (orbit) => {
   });
   orbit.addEventListener("keydown", event => {
     if (!orbit.classList.contains("is-3d")) return;
+    if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+      event.preventDefault();
+      rotate(0, event.key === "ArrowUp" ? 1 : -1);
+      return;
+    }
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
     rotate(event.key === "ArrowLeft" ? 1 : -1);
@@ -213,4 +242,17 @@ const SphereApp = (orbit) => {
   arrange();
 };
 
-SphereApp(document.querySelector(".orbit"));
+const galleryOrbit = document.querySelector(".orbit");
+if ("IntersectionObserver" in window && document.querySelector(".opening") && !reducedMotion.matches) {
+  galleryOrbit.classList.add("is-pending");
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      observer.disconnect();
+      galleryOrbit.classList.remove("is-pending");
+      SphereApp(galleryOrbit);
+    }
+  }, { rootMargin: "500px 0px" });
+  observer.observe(galleryOrbit);
+} else {
+  SphereApp(galleryOrbit);
+}

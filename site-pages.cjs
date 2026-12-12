@@ -97,7 +97,7 @@ function render(page, lang) {
   </footer>`;
   const heading = (title, lead = '') => `<header class="page-heading"><h1>${title}</h1>${lead ? `<p>${lead}</p>` : ''}</header>`;
   const gallery = `<div class="orbit"><div class="orbit__viewport" aria-label="${T('Görsel galeri','Visual gallery')}"><div class="orbit__stage"><div class="sphere">
-    ${philGallery.map((item, i) => `<div class="item"><a class="item__image" href="${asset(item.src)}" data-picture="${i}" data-artist="${escape(item.artist || '')}" data-source="${escape(item.source)}"><img src="${asset(item.thumb)}" alt="${escape(item.title[lang])}" loading="lazy" draggable="false"></a></div>`).join('\n')}
+    ${philGallery.map((item, i) => `<div class="item"><a class="item__image" href="${asset(item.src)}" data-picture="${i}" data-artist="${escape(item.artist || '')}" data-source="${escape(item.source)}"><img ${home ? 'data-src' : 'src'}="${asset(item.thumb)}" alt="${escape(item.title[lang])}" loading="lazy" draggable="false">${home ? `<noscript><img src="${asset(item.thumb)}" alt="${escape(item.title[lang])}" loading="lazy"></noscript>` : ''}</a></div>`).join('\n')}
     </div></div></div><div class="orbit__controls" hidden>
     <button class="circle-button" type="button" data-orbit-step="1" aria-label="${T('Galeriyi sola çevir','Rotate gallery left')}">${icon('left')}</button>
     <button class="circle-button" type="button" data-orbit-step="-1" aria-label="${T('Galeriyi sağa çevir','Rotate gallery right')}">${icon('right')}</button></div></div>`;
@@ -181,7 +181,13 @@ function render(page, lang) {
         </figure></div>
       </div>
       <section class="spread interlude" id="hakkinda" aria-labelledby="interlude-title"><div class="interlude__body about-surface layout"><div class="interlude__type">
-        <h2 id="interlude-title">${label('about')}</h2><p>${intro}</p>${roundLink(url('about'),T('Philposium hakkında','About Philposium'))}
+        <h2 id="interlude-title">${label('about')}</h2>
+        <p>${intro}</p>
+        <p>${T('Türkiye’den ve yurt dışından lisans öğrencileri, felsefenin farklı alanlarındaki çalışmalarını Türkçe veya İngilizce sunuyor. Her sunumun ardından dinleyicilerle birlikte sorular soruyor, itirazları ele alıyor ve sunulan argümanları tartışıyoruz.', 'Undergraduates from Türkiye and abroad present their research across all areas of philosophy in Turkish or English. After each talk, speakers and listeners explore questions together, raise objections and discuss the arguments behind the paper.')}</p>
+        <div class="interlude__links">
+          ${roundLink(url('about'),T('Philposium hakkında','About Philposium'))}
+          ${roundLink(url('team'),T('Ekiple tanışın','Meet the team'))}
+        </div>
         </div></div></section>
       </div></div></section>
       <section id="medya" class="gallery layout" aria-labelledby="gallery-title"><header class="section-head section-head--link"><h2 id="gallery-title">${label('gallery')}</h2>${roundLink(url('gallery'),T('Galeriye git','Open gallery'))}</header>${gallery}</section>
@@ -223,9 +229,8 @@ function render(page, lang) {
     <button class="loader__skip" type="button">${T('Geç','Skip')}</button>
   </div>`;
   const scripts = [
-    ...(home ? ['design/kiwi-loader/lottie-light.min.js','design/kiwi-loader/kiwi-loader.js'] : []),
-    'site.js', 'pointer-fluid.js',
-    ...(withGallery ? ['assets/vendor/hammer.min.js','orbital.js'] : []),
+    'site.js?v=3', 'pointer-fluid.js',
+    ...(withGallery ? ['assets/vendor/hammer.min.js','orbital.js?v=3'] : []),
     ...(withForms ? ['forms.js'] : []),
     ...(page === 'team' ? ['team.js'] : []),
   ];
@@ -319,7 +324,8 @@ function render(page, lang) {
       }] : [])
     ]
   }).replace(/</g, '\\u003c')}</script>
-  <link rel="stylesheet" href="${asset('site.css')}">
+  ${home ? `<link rel="preload" as="image" href="${asset('assets/art/philposium-cover.webp')}">` : ''}
+  <link rel="stylesheet" href="${asset('site.css?v=3')}">
   ${withForms ? `<link rel="stylesheet" href="${asset('forms.css')}">` : ''}
   ${page === 'team' ? `<link rel="stylesheet" href="${asset('team.css')}">\n  ` : ''}${scripts.map(src => `<script src="${asset(src)}" defer></script>`).join('\n  ')}
 </head>

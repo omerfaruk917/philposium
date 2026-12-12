@@ -1,12 +1,12 @@
 @font-face {
   font-family: "Instrument Serif";
-  src: url("assets/fonts/InstrumentSerif-Regular.ttf") format("truetype");
+  src: url("assets/fonts/InstrumentSerif-Regular.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: "Instrument Serif";
-  src: url("assets/fonts/InstrumentSerif-Italic.ttf") format("truetype");
+  src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2");
   font-style: italic;
   font-weight: 400;
   font-display: swap;
@@ -228,6 +228,8 @@ svg use { fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: 
 }
 .interlude h2 { margin-bottom: .26em; font-size: clamp(76px, 11vw, 160px); line-height: .85; letter-spacing: -.035em; }
 .interlude__type > p { max-width: 43ch; margin-bottom: 30px; color: var(--muted); font-size: clamp(16px, 2.2vw, 23px); }
+.interlude__type > p:first-of-type { margin-bottom: .7em; }
+.interlude__links { display: flex; flex-wrap: wrap; gap: 14px 28px; }
 
 .sample-program { max-width: 455px; }
 .sample-program h3, .media-files h3, .directory h3 { font-size: 14px; font-weight: 500; }
@@ -256,7 +258,12 @@ svg use { fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: 
 .item__image img { width: 100%; aspect-ratio: 1; object-fit: cover; pointer-events: none; }
 .item__image:focus-visible { outline-offset: -4px; }
 
-.orbit.is-3d .orbit__viewport {
+.orbit.is-pending .sphere { display: none; }
+.orbit.is-pending { padding-bottom: 64px; }
+.orbit:is(.is-3d, .is-pending) .orbit__viewport {
+  /* Hammer's touch-action map omits pinch-zoom. Let the browser handle zoom only. */
+  touch-action: none;
+  touch-action: pinch-zoom;
   position: relative;
   height: clamp(400px, 48vw, 650px);
   overflow: clip;
@@ -283,7 +290,7 @@ svg use { fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: 
   position: absolute;
   inset: -999px;
   margin: auto;
-  width: calc(var(--item-width) * 2);
+  width: calc(var(--item-width) * 2 * var(--latitude-scale, 1));
   height: calc(var(--item-height) * 2);
   backface-visibility: hidden;
   transform-style: preserve-3d;
@@ -374,8 +381,9 @@ svg use { fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: 
   .section-head { margin-bottom: 19px; }
   .section-head h2, .directory h2 { font-size: clamp(51px, 12vw, 84px); }
   .orbit { --radius: 680px; }
+  .orbit.is-pending { padding-bottom: 58px; }
   .sphere { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .orbit.is-3d .orbit__viewport { height: 360px; }
+  .orbit:is(.is-3d, .is-pending) .orbit__viewport { height: 360px; }
   .media-files { grid-template-columns: 1fr; gap: 7px; }
   .media-files > h3 { margin-bottom: 4px; }
   .directory__inner { grid-template-columns: 1fr; gap: 32px; }
@@ -529,3 +537,4 @@ svg use { fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: 
 .resource-tabs button[aria-selected="true"] { opacity:1; box-shadow:0 2px currentColor; }
 .resource-list { display:grid; gap:1.5rem; max-width:55rem; }
 [role="tabpanel"][hidden] { display:none; }
+img[data-src]:not([src]) { display: none; }

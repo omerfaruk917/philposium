@@ -25,8 +25,14 @@ function startLoader() {
   ];
   loader.querySelector('.loader__fact p').textContent = facts[Math.floor(Math.random() * facts.length)];
   loader.hidden = false;
-  const animation = window.mountKiwiLoader?.(loader.querySelector('.loader__bird'), {
-    label: english ? 'Loading' : 'Yükleniyor',
+  let animation;
+  const base = document.currentScript.src;
+  const load = name => new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = new URL('design/kiwi-loader/' + name, base);
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.appendChild(script);
   });
   let dismissed = false;
 
@@ -41,15 +47,20 @@ function startLoader() {
     }, 760);
   };
 
-  const timeout = setTimeout(dismiss, animation ? 2800 : 1650);
+  const timeout = setTimeout(dismiss, 2400);
   loader.querySelector('.loader__skip').addEventListener('click', dismiss);
   loader.addEventListener('keydown', event => {
     if (event.key === 'Escape') dismiss();
   });
-  animation?.player.addEventListener('enterFrame', event => {
-    // The walk segment ends at frame 96 in the supplied animation.
-    if (event.currentTime >= 95) dismiss();
-  });
+  Promise.all([load('lottie-light.min.js'), load('kiwi-loader.js')]).then(() => {
+    if (dismissed) return;
+    animation = window.mountKiwiLoader(loader.querySelector('.loader__bird'), {
+      label: english ? 'Loading' : 'Yükleniyor',
+    });
+    animation.player.addEventListener('enterFrame', event => {
+      if (event.currentTime >= 95) dismiss();
+    });
+  }).catch(dismiss);
 }
 
 function setupOpening() {
